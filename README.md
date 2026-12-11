@@ -1,5 +1,9 @@
 # portfolio-ana
 
+> **Archivado.** El sitio vive ahora en el repositorio `anavarro`, que es el que despliega en
+> [anavarro.de](https://anavarro.de). Este repositorio se conserva como histórico del taller:
+> no hacer cambios aquí.
+
 Portfolio profesional de Ana Isabel Navarro Jiménez.
 Estático, sin framework ni build. HTML, CSS y 40 líneas de JavaScript.
 
