@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ana Navarro | Catfeina — Plataforma Web de Gestión, Coworking & Adopciones</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/v0/css/case-study.css">
+  <style>
+    .sim-card {
+      background: #faf8f3;
+      border: 1px solid #e5e2da;
+      border-radius: 0;
+      padding: 20px;
+      box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #0a0a0a;
+    }
+    .metric-card {
+      background: #faf8f3;
+      border: 1px solid #e5e2da;
+      border-radius: 0;
+      padding: 16px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Nav -->
+  <nav class="cs-nav">
+    <a href="/#works" class="cs-nav-logo" aria-label="Volver a Inicio">
+      AN
+    </a>
+  </nav>
+
+  <div class="cs-container">
+    
+    <!-- Sidenav Sticky -->
+    <aside class="cs-sidenav" aria-label="Secciones del proyecto">
+      <a href="/#works" class="back-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+        Volver
+      </a>
+      <nav class="cs-side-nav">
+        <a href="#resumen" class="cs-side-link" data-target="resumen">Resumen</a>
+        <a href="#metricas" class="cs-side-link" data-target="metricas">Impacto & KPIs</a>
+        <a href="#demo" class="cs-side-link" data-target="demo">Simulador Reservas</a>
+        <a href="#historia" class="cs-side-link" data-target="historia">La Historia</a>
+        <a href="#problema" class="cs-side-link" data-target="problema">El Problema</a>
+        <a href="#pilares" class="cs-side-link" data-target="pilares">Los 4 Pilares</a>
+        <a href="#arquitectura" class="cs-side-link" data-target="arquitectura">Arquitectura</a>
+        <a href="#impacto" class="cs-side-link" data-target="impacto">Impacto Real</a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="cs-main" id="cs-content">
+      
+      <!-- Visual Hero Banner -->
+      <div class="cs-hero-visual cs-hero-catfeina">
+        <h2 class="cs-hero-title">
+          Catfeina
+        </h2>
+        <p class="cs-hero-desc">
+          Plataforma web integral desplegada en producción real para la digitalización de reservas de coworking, catálogo de adopciones y gestión comunitaria.
+        </p>
+      </div>
+
+      <header class="cs-hero">
+        <p class="cs-company">
+          Proyecto Propio en Producción · <a href="https://catfeina.de/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">catfeina.de ↗</a>
+        </p>
+        <h1 class="cs-h1">Catfeina</h1>
+        <ul class="cs-tags">
+          <li class="cs-tag--award">Desplegado en Producción</li>
+          <li>Fullstack Node.js & Express</li>
+          <li>MySQL Relacional ACID</li>
+          <li>Control Atómico de Aforos (Máx 10)</li>
+          <li>Módulo de Adopciones & RBAC</li>
+          <li>Tailwind CSS & JavaScript ES6+</li>
+        </ul>
+      </header>
+
+      <!-- Resumen -->
+      <section class="cs-section" id="resumen">
+        <p class="cs-section-label">Resumen</p>
+        <p class="cs-body">
+          <strong>Catfeina</strong> es una plataforma web completa desarrollada desde cero para unificar y automatizar todas las operaciones de un espacio multidisciplinar: cafetería de especialidad, zona de coworking rodeada de gatos rescatados y centro de tramitación para adopciones responsables.
+        </p>
+        <p class="cs-body">
+          Diseñé e implementé la arquitectura end-to-end: modelado de base de datos relacional MySQL, backend con Node.js y Express, middleware de seguridad por roles (RBAC) y una interfaz responsiva desplegada en producción activa en <strong><a href="https://catfeina.de/" target="_blank" rel="noopener noreferrer" class="text-ink font-semibold underline">catfeina.de</a></strong>.
+        </p>
+
+        <dl class="cs-meta">
+          <div class="cs-meta-row">
+            <dt>Mi Rol</dt>
+            <dd>Desarrolladora Fullstack (End-to-End)</dd>
+          </div>
+          <div class="cs-meta-row">
+            <dt>Estado</dt>
+            <dd>Producción Activa (catfeina.de)</dd>
+          </div>
+          <div class="cs-meta-row">
+            <dt>Seguridad</dt>
+            <dd>RBAC (Admin / Staff / Clientes)</dd>
+          </div>
+          <div class="cs-meta-row">
+            <dt>Stack</dt>
+            <dd>JavaScript ES6+, Node, Express, MySQL, Tailwind</dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- METRICAS DE PRODUCCIÓN -->
+      <section class="cs-section" id="metricas">
+        <p class="cs-section-label">Métricas de Producción</p>
+        <h2 class="cs-h2">Rendimiento e Integridad en Vivo</h2>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin-top: 16px;">
+          <div class="metric-card">
+            <p style="font-size: 26px; font-weight: 700; color: #0a246a; margin-bottom: 4px;">catfeina.de</p>
+            <p style="font-size: 11px; color: #5a5248; text-transform: uppercase;">Dominio en Producción</p>
+          </div>
+          <div class="metric-card">
+            <p style="font-size: 26px; font-weight: 700; color: #0a246a; margin-bottom: 4px;">10 Plazas</p>
+            <p style="font-size: 11px; color: #5a5248; text-transform: uppercase;">Aforo Máximo por Turno</p>
+          </div>
+          <div class="metric-card">
+            <p style="font-size: 26px; font-weight: 700; color: #0a246a; margin-bottom: 4px;">100%</p>
+            <p style="font-size: 11px; color: #5a5248; text-transform: uppercase;">Integridad ACID MySQL</p>
+          </div>
+          <div class="metric-card">
+            <p style="font-size: 26px; font-weight: 700; color: #0a246a; margin-bottom: 4px;">3 Niveles</p>
+            <p style="font-size: 11px; color: #5a5248; text-transform: uppercase;">Seguridad RBAC JWT</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- DEMO INTERACTIVA: SIMULADOR DE RESERVAS DE AFORO -->
+      <section class="cs-section" id="demo">
+        <p class="cs-section-label">Demostración Interactiva</p>
+        <h2 class="cs-h2">Simulador de Control Atómico de Aforos</h2>
+        <p class="cs-body">
+          Prueba el algoritmo de cálculo de plazas libres en tiempo real que previene el sobreaforo de 10 personas para garantizar el bienestar felino:
+        </p>
+
+        <div class="sim-card" style="margin-top: 16px;">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
+            <div>
+              <label style="display: block; font-size: 11.5px; font-weight: 600; color: #1e1a15; margin-bottom: 4px;">
+                Fecha de Reserva:
+              </label>
+              <input type="date" id="booking-date" value="2026-08-30" style="width: 100%; padding: 8px; font-size: 12px; font-family: 'DM Mono', monospace; border-radius: 0; border: 1px solid #d1cdc4; background: #faf8f3; color: #1e1a15;">
+            </div>
+            <div>
+              <label style="display: block; font-size: 11.5px; font-weight: 600; color: #1e1a15; margin-bottom: 4px;">
+                Franja Horaria (Turno):
+              </label>
+              <select id="booking-slot" onchange="updateSlotState()" style="width: 100%; padding: 8px; font-size: 12px; font-family: 'DM Mono', monospace; border-radius: 0; border: 1px solid #d1cdc4; background: #faf8f3; color: #1e1a15;">
+                <option value="morning">Mañanas: 10:00 - 12:00 (Ocupación: 7/10)</option>
+                <option value="noon">Mediodía: 12:30 - 14:30 (Ocupación: 9/10)</option>
+                <option value="afternoon">Tardes: 17:00 - 19:00 (Ocupación: 3/10)</option>
+                <option value="night">Noches: 19:30 - 21:30 (Ocupación: 10/10 - LLENO)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Capacity Meter -->
+          <div style="background: #faf8f3; padding: 14px; border-radius: 0; border: 1px solid #e5e2da; margin-bottom: 14px;">
+            <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; margin-bottom: 6px;">
+              <span>Ocupación de la Sala de Coworking:</span>
+              <span id="capacity-text">7 / 10 Plazas Ocupadas</span>
+            </div>
+            <div style="width: 100%; height: 10px; background: #d4d0c8; border-radius: 0; overflow: hidden; margin-bottom: 8px;">
+              <div id="capacity-bar" style="width: 70%; height: 100%; background: #0a246a; transition: width 0.3s ease, background 0.3s ease;"></div>
+            </div>
+            <p id="capacity-msg" style="font-size: 11px; color: #5a5248; margin: 0;">
+              Quedan 3 plazas disponibles en esta franja horaria.
+            </p>
+          </div>
+
+          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+            <button onclick="bookSlot()" id="book-btn" style="padding: 9px 18px; background: #ece9d8; color: #1e1a15; border-radius: 0; font-size: 12px; font-family: 'DM Mono', monospace; border: none; cursor: pointer; display: flex; align-items: center; gap: 6px;">
+              <span>Reservar 1 Plaza de Coworking</span>
+            </button>
+            <span id="book-status" style="font-size: 11px; color: #5a5248;">Transacción MySQL ACID simulada</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- La Historia (Origen: Ana & Kali) -->
+      <section class="cs-section" id="historia">
+        <p class="cs-section-label">La Historia</p>
+        <h2 class="cs-h2">El origen: Ana y Kali</h2>
+        <p class="cs-body">
+          El proyecto nace de una experiencia personal muy cercana. <strong>Kali</strong> fue abandonada sola junto a sus hermanos cuando apenas era una cachorra. Una protectora le brindó una oportunidad y nosotros le dimos un hogar para siempre.
+        </p>
+        <p class="cs-body">
+          Esa vivencia inspiró el propósito de Catfeina: no crear una cafetería convencional, sino un <strong>altavoz tecnológico para los felinos "invisibles"</strong>, facilitando que cada gato en acogida encuentre su familia definitiva bajo una premisa innegociable: <em>"Ellos son los dueños, nosotros solo sus visitantes."</em>
+        </p>
+      </section>
+
+      <!-- El Problema -->
+      <section class="cs-section" id="problema">
+        <p class="cs-section-label">El Problema</p>
+        <h2 class="cs-h2">Complejidad operativa y bienestar animal</h2>
+        <div class="p-4 bg-sand rounded-xl border border-neutral-200/80 mb-4">
+          <p class="text-sm font-mono text-ink italic leading-relaxed">
+            "Coordinar hostelería, reservas de coworking con aforo estricto y adopciones con protectoras en sistemas desconectados generaba errores de ocupación, sobrecarga de consultas manuales y falta de trazabilidad en los historiales de los animales."
+          </p>
+        </div>
+        <p class="cs-body">
+          Para garantizar la calma y el descanso de los gatos, el aforo físico está estrictamente limitado a <strong>10 personas por turno</strong> en un entorno de silencio. Era imprescindible un software que impidiera el sobreaforo de forma matemática y en tiempo real.
+        </p>
+      </section>
+
+      <!-- Los 4 Pilares -->
+      <section class="cs-section" id="pilares">
+        <p class="cs-section-label">El Ecosistema</p>
+        <h2 class="cs-h2">Los 4 pilares de Catfeina</h2>
+
+        <div class="cs-step">
+          <span class="cs-step-num">01</span>
+          <div class="cs-step-body">
+            <h3>Cafetería de Especialidad</h3>
+            <p>Carta interactiva y gestión de pedidos de café de origen y repostería artesanal para los visitantes presenciales.</p>
+          </div>
+        </div>
+
+        <div class="cs-step">
+          <span class="cs-step-num">02</span>
+          <div class="cs-step-body">
+            <h3>Adopción Responsable</h3>
+            <p>Catálogo dinámico de inquilinos felinos, fichas con historia y formulario guiado de preselección para evaluar compatibilidad con adoptantes.</p>
+          </div>
+        </div>
+
+        <div class="cs-step">
+          <span class="cs-step-num">03</span>
+          <div class="cs-step-body">
+            <h3>Coworking Felino (Aforo 10)</h3>
+            <p>Módulo de reservas por turnos horarios con control estricto de plazas para asegurar un oasis de concentración y ronroneos.</p>
+          </div>
+        </div>
+
+        <div class="cs-step">
+          <span class="cs-step-num">04</span>
+          <div class="cs-step-body">
+            <h3>Comunidad y Reseñas</h3>
+            <p>Sistema interactivo de testimonios y valoraciones de 1 a 5 estrellas con modales asíncronos y apadrinamiento de residentes.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Arquitectura -->
+      <section class="cs-section" id="arquitectura">
+        <p class="cs-section-label">Arquitectura Técnica</p>
+        <h2 class="cs-h2">Diseño y desarrollo end-to-end</h2>
+
+        <div class="space-y-4 mt-4">
+          <!-- Modulo 1 -->
+          <div class="p-4 bg-white rounded-xl border border-neutral-200 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono font-bold text-ink uppercase tracking-wide">01 · Modelado Relacional MySQL</span>
+              <span class="text-[11px] font-mono text-amber-700 font-medium">Integridad Referencial</span>
+            </div>
+            <p class="text-xs text-muted leading-relaxed">
+              Diseño de esquema relacional con tablas para usuarios, reservas de coworking con control de franjas y aforo máximo, fichas médicas de residentes felinos, testimonios validados y solicitudes de adopción.
+            </p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <span class="px-2 py-0.5 rounded text-[10.5px] font-mono bg-neutral-100 text-neutral-700">MySQL Server</span>
+              <span class="px-2 py-0.5 rounded text-[10.5px] font-mono bg-neutral-100 text-neutral-700">Foreign Keys</span>
+              <span class="px-2 py-0.5 rounded text-[10.5px] font-mono bg-neutral-100 text-neutral-700">Transactions</span>
+            </div>
+          </div>
+
+          <!-- Modulo 2 -->
+          <div class="p-4 bg-white rounded-xl border border-neutral-200 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono font-bold text-ink uppercase tracking-wide">02 · API Backend Modular (Node & Express)</span>
+              <span class="text-[11px] font-mono text-blue-600 font-medium">RESTful Services</span>
+            </div>
+            <p class="text-xs text-muted leading-relaxed">
+              Servicios backend desacoplados con validación exhaustiva de payloads, cálculo atómico de plazas libres por fecha/hora y middleware para procesamiento de formularios.
+            </p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <span class="px-2 py-0.5 rounded text-[10.5px] font-mono bg-neutral-100 text-neutral-700">Node.js</span>
+              <span class="px-2 py-0.5 rounded text-[10.5px] font-mono bg-neutral-100 text-neutral-700">Express Router</span>
+              <span class="px-2 py-0.5 rounded text-[10.5px] font-mono bg-neutral-100 text-neutral-700">CORS & Helmet</span>
+            </div>
+          </div>
+
+          <!-- Modulo 3 -->
+          <div class="p-4 bg-white rounded-xl border border-neutral-200 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono font-bold text-ink uppercase tracking-wide">03 · Control de Acceso Basado en Roles (RBAC)</span>
+              <span class="text-[11px] font-mono text-purple-600 font-medium">Autenticación Segura</span>
+            </div>
+            <p class="text-xs text-muted leading-relaxed">
+              Mecanismos de autenticación con JWT y cookies seguras para aislar el panel de administración (gestión de aforos y revisión de cuestionarios) de la vista de clientes y colaboradores de protectoras.
+            </p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <span class="px-2 py-0.5 rounded text-[10.5px] font-mono bg-neutral-100 text-neutral-700">JWT Authentication</span>
+              <span class="px-2 py-0.5 rounded text-[10.5px] font-mono bg-neutral-100 text-neutral-700">HTTP-Only Cookies</span>
+              <span class="px-2 py-0.5 rounded text-[10.5px] font-mono bg-neutral-100 text-neutral-700">RBAC Middleware</span>
+            </div>
+          </div>
+
+          <!-- Modulo 4 -->
+          <div class="p-4 bg-white rounded-xl border border-neutral-200 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono font-bold text-ink uppercase tracking-wide">04 · Frontend Responsivo & UI Inmersiva</span>
+              <span class="text-[11px] font-mono text-emerald-600 font-medium">Tailwind & Animaciones</span>
+            </div>
+            <p class="text-xs text-muted leading-relaxed">
+              Interfaz optimizada para móviles y escritorio con microanimaciones `@keyframes` (efecto máquina de escribir, hero con vídeo loop, modales dinámicos) y tema visual cálido adaptado a la identidad de marca.
+            </p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <span class="px-2 py-0.5 rounded text-[10.5px] font-mono bg-neutral-100 text-neutral-700">JavaScript ES6+</span>
+              <span class="px-2 py-0.5 rounded text-[10.5px] font-mono bg-neutral-100 text-neutral-700">Tailwind CSS</span>
+              <span class="px-2 py-0.5 rounded text-[10.5px] font-mono bg-neutral-100 text-neutral-700">Custom Typography</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Impacto Real -->
+      <section class="cs-section" id="impacto">
+        <p class="cs-section-label">Impacto y Resultados</p>
+        <h2 class="cs-h2">Del concepto a la producción activa</h2>
+        <p class="cs-body">
+          Catfeina demuestra la capacidad de diseñar, construir y desplegar un producto completo con stack JavaScript moderno y arquitectura relacional robusta. Visita la plataforma activa en <strong><a href="https://catfeina.de/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">catfeina.de ↗</a></strong>.
+        </p>
+      </section>
+
+      <!-- Project Cross-Navigation Footer -->
+      <footer class="cs-project-nav">
+        <p class="cs-project-nav-header">Explorar más proyectos</p>
+        <div class="cs-project-nav-grid">
+          <!-- Previous: Radiant -->
+          <a href="/v0/work/healthtech" class="cs-nav-card prev">
+            <div>
+              <span class="cs-nav-card-label">← Proyecto Anterior</span>
+              <p class="cs-nav-card-title">Radiant</p>
+              <p class="cs-nav-card-desc">Sanofi · HealthTech & NLP Clínico en FHIR</p>
+            </div>
+          </a>
+
+          <!-- Next: EncuentraDos Pixel -->
+          <a href="/v0/work/encuentrados" class="cs-nav-card next">
+            <div>
+              <span class="cs-nav-card-label">Siguiente Proyecto →</span>
+              <p class="cs-nav-card-title">EncuentraDos Pixel</p>
+              <p class="cs-nav-card-desc">JavaFX 21, Web 3D & Aseprite Sprite Pipeline</p>
+            </div>
+          </a>
+        </div>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- Booking Simulator Script & Sidenav Scrollspy -->
+  <script>
+    const slotData = {
+      morning: { count: 7, max: 10 },
+      noon: { count: 9, max: 10 },
+      afternoon: { count: 3, max: 10 },
+      night: { count: 10, max: 10 }
+    };
+
+    function updateSlotState() {
+      const slot = document.getElementById('booking-slot').value;
+      const data = slotData[slot];
+      const count = data.count;
+      const max = data.max;
+      const pct = (count / max) * 100;
+
+      document.getElementById('capacity-text').textContent = `${count} / ${max} Plazas Ocupadas`;
+      
+      const bar = document.getElementById('capacity-bar');
+      bar.style.width = pct + '%';
+      bar.style.backgroundColor = count >= max ? '#dc2626' : (count >= 8 ? '#d97706' : '#16a34a');
+
+      const msg = document.getElementById('capacity-msg');
+      const btn = document.getElementById('book-btn');
+
+      if (count >= max) {
+        msg.textContent = 'Aforo completo. No se permiten más reservas en este turno.';
+        msg.style.color = '#dc2626';
+        btn.disabled = true;
+        btn.style.opacity = '0.5';
+        btn.style.cursor = 'not-allowed';
+      } else {
+        const remaining = max - count;
+        msg.textContent = `Quedan ${remaining} ${remaining === 1 ? 'plaza disponible' : 'plazas disponibles'} en este turno.`;
+        msg.style.color = '#5a5248';
+        btn.disabled = false;
+        btn.style.opacity = '1';
+        btn.style.cursor = 'pointer';
+      }
+    }
+
+    function bookSlot() {
+      const slot = document.getElementById('booking-slot').value;
+      const data = slotData[slot];
+      if (data.count < data.max) {
+        data.count++;
+        updateSlotState();
+        document.getElementById('book-status').textContent = 'Plaza reservada con éxito (Lock atómico simulado)';
+        document.getElementById('book-status').style.color = '#16a34a';
+      }
+    }
+
+    (function () {
+      var links = document.querySelectorAll('.cs-side-link');
+      if (!links.length) return;
+
+      var linkByTarget = {};
+      links.forEach(function (l) { linkByTarget[l.dataset.target] = l; });
+
+      var sectionIds = ['resumen', 'metricas', 'demo', 'historia', 'problema', 'pilares', 'arquitectura', 'impacto'];
+      var sections = sectionIds.map(function (id) {
+        return document.getElementById(id);
+      }).filter(Boolean);
+
+      var isClickScrolling = false;
+      var scrollTimeout = null;
+
+      links.forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          e.preventDefault();
+          var targetId = link.getAttribute('data-target');
+          var targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            isClickScrolling = true;
+            links.forEach(function (l) { l.classList.remove('is-active'); });
+            link.classList.add('is-active');
+
+            var targetY = targetEl.getBoundingClientRect().top + window.pageYOffset - 80;
+            window.scrollTo({ top: targetY, behavior: 'smooth' });
+
+            clearTimeout(scrollTimeout);
+            scrollTimeout = setTimeout(function () {
+              isClickScrolling = false;
+            }, 700);
+          }
+        });
+      });
+
+      function updateActive() {
+        if (isClickScrolling) return;
+        var triggerY = window.pageYOffset + 120;
+        var activeId = null;
+
+        for (var i = 0; i < sections.length; i++) {
+          var sec = sections[i];
+          if (sec.offsetTop <= triggerY) {
+            activeId = sec.id;
+          }
+        }
+        if (!activeId && sections.length) activeId = sections[0].id;
+        
+        links.forEach(function (l) { l.classList.remove('is-active'); });
+        if (activeId && linkByTarget[activeId]) {
+          linkByTarget[activeId].classList.add('is-active');
+        }
+      }
+
+      window.addEventListener('scroll', updateActive, { passive: true });
+      updateActive();
+    })();
+  </script>
+</body>
+</html>

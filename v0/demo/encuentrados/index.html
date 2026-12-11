@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡EncuentraDos Pixel! - Web Edition</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Tablero de Cartas -->
+        <main class="board-container">
+            <div id="board" class="grid-board">
+                <!-- Cartas generadas dinámicamente -->
+            </div>
+        </main>
+
+        <!-- Panel Lateral de Estado y Controles -->
+        <aside class="sidebar">
+            <div class="logo-wrapper">
+                <img src="assets/interfaz/logo.png" alt="Logo Encuentra2" class="logo-img">
+            </div>
+
+            <div class="stats-row">
+                <div class="stat-box">
+                    <span class="stat-label txt-intentos">Intentos</span>
+                    <span id="contador-intentos" class="stat-value numero-intentos">0</span>
+                </div>
+
+                <div class="stat-box">
+                    <span class="stat-label txt-tiempo">Tiempo</span>
+                    <span id="contador-tiempo" class="stat-value numero-tiempo">0</span>
+                </div>
+            </div>
+
+            <!-- Mejor puntuación -->
+            <div class="best-score-box">
+                <span class="best-title">Récord:</span>
+                <span id="best-score-text">Sin récord aún</span>
+            </div>
+
+            <div class="controls-box">
+                <div class="select-group">
+                    <label for="theme-select" class="theme-label">Temática:</label>
+                    <select id="theme-select" class="theme-dropdown">
+                        <option value="random">Aleatoria</option>
+                        <option value="memes">Memes</option>
+                        <option value="leagueoflegends">League of Legends</option>
+                        <option value="comidas">Comidas</option>
+                        <option value="obrasdearte">Obras de Arte</option>
+                    </select>
+                </div>
+
+                <div class="select-group">
+                    <label for="difficulty-select" class="theme-label">Dificultad:</label>
+                    <select id="difficulty-select" class="theme-dropdown">
+                        <option value="4x4">Normal (4x4 - 8 parejas)</option>
+                        <option value="3x4">Fácil (3x4 - 6 parejas)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="audio-controls-row">
+                <button id="btn-musica" class="btn-game btn-audio-sub" title="Activar/Desactivar sólo la música">Música: ON</button>
+                <button id="btn-efectos" class="btn-game btn-audio-sub" title="Activar/Desactivar sólo los efectos de sonido">Sonidos: ON</button>
+            </div>
+
+            <div class="actions">
+                <button id="btn-mutear-todo" class="btn-game btn-mute" title="Silenciar o reactivar todo">Silenciar Todo</button>
+                <button id="btn-comenzar" class="btn-game btn-comenzar">Comenzar de nuevo</button>
+                <button id="btn-salir" class="btn-game btn-salir">Salir del juego</button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Canvas de Confeti para la Victoria -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Modal de Victoria -->
+    <div id="modal-victoria" class="modal hidden">
+        <div class="modal-content">
+            <img src="assets/interfaz/victoria.png" alt="¡Victoria!" class="victoria-img">
+            <h2>¡HAS GANADO!</h2>
+            <p>¿Aceptas el reto? Pulsa en "Jugar otra vez" si te atreves.</p>
+            <div class="modal-stats">
+                <span>Tiempo: <strong id="victoria-tiempo">0</strong>s</span>
+                <span>Intentos: <strong id="victoria-intentos">0</strong></span>
+            </div>
+            <div id="nuevo-record-msg" class="new-record hidden">¡NUEVO RÉCORD!</div>
+            <button id="btn-modal-reiniciar" class="btn-game btn-comenzar">Jugar otra vez</button>
+        </div>
+    </div>
+
+    <!-- Modal de Despedida -->
+    <div id="modal-despedida" class="modal hidden">
+        <div class="modal-content modal-bye">
+            <h2>¡Gracias por jugar a EncuentraDos!</h2>
+            <p>Esperamos verte pronto.</p>
+            <button id="btn-modal-cerrar" class="btn-game btn-salir">Volver</button>
+        </div>
+    </div>
+
+    <!-- Pantalla de Inicio / Menú Principal -->
+    <div id="screen-inicio" class="screen-welcome">
+        <div class="welcome-card">
+            <img src="assets/interfaz/logo.png" alt="Logo Encuentra2" class="welcome-logo">
+            <h1 class="welcome-title">¡EncuentraDos Pixel!</h1>
+            <p class="welcome-subtitle">Descubre todas las parejas de cartas en el menor tiempo e intentos posibles.</p>
+            
+            <div class="welcome-settings">
+                <div class="welcome-group">
+                    <label for="welcome-theme-select" class="theme-label">Temática:</label>
+                    <select id="welcome-theme-select" class="theme-dropdown">
+                        <option value="random">Aleatoria</option>
+                        <option value="memes">Memes</option>
+                        <option value="leagueoflegends">League of Legends</option>
+                        <option value="comidas">Comidas</option>
+                        <option value="obrasdearte">Obras de Arte</option>
+                    </select>
+                </div>
+                <div class="welcome-group">
+                    <label for="welcome-difficulty-select" class="theme-label">Dificultad:</label>
+                    <select id="welcome-difficulty-select" class="theme-dropdown">
+                        <option value="4x4">Normal (4x4 - 8 parejas)</option>
+                        <option value="3x4">Fácil (3x4 - 6 parejas)</option>
+                    </select>
+                </div>
+            </div>
+
+            <button id="btn-iniciar-partida" class="btn-game btn-play-big">INICIAR JUEGO</button>
+        </div>
+    </div>
+
+    <!-- Elementos de Audio (Música estilo cozy puzzle libre de copyright) -->
+    <audio id="audio-musica" loop src="assets/sonidos/musica.mp3"></audio>
+    <audio id="audio-pareja" src="assets/sonidos/pareja.mp3"></audio>
+    <audio id="audio-no-pareja" src="assets/sonidos/noPareja.mp3"></audio>
+    <audio id="audio-victoria" src="assets/sonidos/victoria.mp3"></audio>
+    <audio id="audio-byebye" src="assets/sonidos/byebye.mp3"></audio>
+
+    <script src="app.js"></script>
+</body>
+</html>

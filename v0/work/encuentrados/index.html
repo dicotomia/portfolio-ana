@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ana Navarro | EncuentraDos Pixel — Refactorización JavaFX, Motor 3D & Arquitectura Limpia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/v0/css/case-study.css">
+  <style>
+    .game-launcher-card {
+      background: linear-gradient(180deg, #0a246a, #3a6ea5);
+      border: 1px solid #6a9ac0;
+      border-radius: 0;
+      padding: 32px 28px;
+      box-shadow: inset 1px 1px 0 rgba(255,255,255,0.3), inset -1px -1px 0 rgba(0,0,0,0.3);
+      margin: 28px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+    .game-launcher-card::before {
+      content: "";
+      position: absolute;
+      top: -40px;
+      right: -40px;
+      width: 140px;
+      height: 140px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 50%;
+      filter: blur(40px);
+      pointer-events: none;
+    }
+    .game-launcher-logo {
+      width: 140px;
+      height: auto;
+      filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.6));
+    }
+    .game-launcher-title {
+      color: #ffffff;
+      font-size: 22px;
+      font-weight: 500;
+      font-family: var(--font-mono);
+      margin-bottom: 4px;
+    }
+    .game-launcher-desc {
+      color: #d0e0f0;
+      font-size: 13px;
+      max-width: 520px;
+      line-height: 1.5;
+    }
+    .game-launcher-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 6px;
+    }
+    .btn-play-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ece9d8;
+      color: #1e1a15 !important;
+      padding: 11px 24px;
+      border-radius: 0;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none !important;
+      box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #0a0a0a;
+      transition: all 0.2s ease;
+    }
+    .btn-play-primary:hover {
+      background: #ffe9c4;
+      transform: translateY(-2px);
+      box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #0a0a0a;
+    }
+    .btn-play-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #1e1a15 !important;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 11px 20px;
+      border-radius: 0;
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none !important;
+      transition: all 0.2s ease;
+    }
+    .btn-play-secondary:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.35);
+      color: #1e1a15 !important;
+    }
+    .code-box {
+      background: #ece9d8;
+      border: 1px solid #0831d9;
+      border-radius: 0;
+      padding: 16px 20px;
+      color: #1e1a15;
+      font-size: 12px;
+      line-height: 1.6;
+      overflow-x: auto;
+      margin: 16px 0;
+    }
+    .code-comment { color: #5a5248; }
+    .code-keyword { color: #0a246a; }
+    .code-string { color: #0a246a; }
+    .code-func { color: #0a246a; }
+    .card-deck-preview {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .deck-sample-card {
+      background: #faf8f3;
+      border: 1px solid #0831d9;
+      border-radius: 0;
+      padding: 12px;
+      text-align: center;
+      box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #0a0a0a;
+    }
+    .deck-sample-card img {
+      width: 70px;
+      height: 70px;
+      object-fit: contain;
+      margin: 0 auto 6px auto;
+      border-radius: 0;
+    }
+    .deck-sample-title {
+      font-size: 11px;
+      font-weight: bold;
+      color: #1e1a15;
+    }
+    .callout-box {
+      background: #faf8f3;
+      border-left: 3px solid #10b981;
+      border-radius: 0 10px 10px 0;
+      padding: 14px 18px;
+      margin: 16px 0;
+      font-size: 12.5px;
+      color: #443e37;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Nav -->
+  <nav class="cs-nav">
+    <a href="/#works" class="cs-nav-logo" aria-label="Volver a Inicio">
+      AN
+    </a>
+  </nav>
+
+  <div class="cs-container">
+    
+    <!-- Sidenav Sticky -->
+    <aside class="cs-sidenav" aria-label="Secciones del proyecto">
+      <a href="/#works" class="back-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+        Volver
+      </a>
+      <nav class="cs-side-nav">
+        <a href="#historia" class="cs-side-link" data-target="historia">El Origen</a>
+        <a href="#demo" class="cs-side-link" data-target="demo">Probar el Juego</a>
+        <a href="#refactor" class="cs-side-link" data-target="refactor">Modernización & Maven</a>
+        <a href="#pixelart" class="cs-side-link" data-target="pixelart">Aseprite & Canvas 2D</a>
+        <a href="#logica" class="cs-side-link" data-target="logica">La Lógica del Código</a>
+        <a href="#motor-web" class="cs-side-link" data-target="motor-web">Motor 3D en Vanilla JS</a>
+        <a href="#ux-audio" class="cs-side-link" data-target="ux-audio">Detalles de UX & Audio</a>
+        <a href="#aprendizajes" class="cs-side-link" data-target="aprendizajes">Lecciones Aprendidas</a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="cs-main" id="cs-content">
+      
+      <!-- Visual Hero Banner -->
+      <div class="cs-hero-visual cs-hero-encuentrados">
+        <div class="cs-hero-visual-top">
+          <span class="cs-hero-tag">
+            Refactorización & Arquitectura Web
+          </span>
+          <span class="cs-hero-status">
+            Java 21 LTS · Vanilla JS ES6+
+          </span>
+        </div>
+        <h2 class="cs-hero-title">
+          EncuentraDos Pixel
+        </h2>
+        <p class="cs-hero-desc">
+          De una práctica clásica de interfaces en JavaFX a un proyecto moderno, modular con Maven y con un motor gemelo en JavaScript 3D sin dependencias externas.
+        </p>
+      </div>
+
+      <header class="cs-hero">
+        <p class="cs-company">
+          Ingeniería de Software & Arquitectura de Interfaces · Proyecto Personal
+        </p>
+        <h1 class="cs-h1">EncuentraDos Pixel</h1>
+        <ul class="cs-tags">
+          <li class="cs-tag--award">Refactorización Completa</li>
+          <li>Java 21 LTS & JavaFX</li>
+          <li>Maven Modular & VS Code</li>
+          <li>JavaScript ES6+ Vanilla</li>
+          <li>CSS Grid 3D (60 FPS)</li>
+          <li>Gestión Limpia de Estado</li>
+        </ul>
+      </header>
+
+      <!-- SECCIÓN 1: EL ORIGEN -->
+      <section class="cs-section" id="historia">
+        <p class="cs-section-label">El Origen del Proyecto</p>
+        <p class="cs-body">
+          Todos los desarrolladores guardamos en el baúl proyectos académicos de los primeros cursos. <strong>EncuentraDos</strong> nació como una tarea de interfaces en JavaFX durante el ciclo superior de DAW. La idea central era sencilla: un clásico juego de buscar parejas (Memory Game) en una cuadrícula 4x4.
+        </p>
+        <p class="cs-body">
+          Tiempo después, revisando el repositorio con ojos de ingeniera de software, me di cuenta de que el código tenía potencial, pero sufría los problemas típicos del software formativo: atado a IDEs antiguos (NetBeans y scripts Ant obsoletos), dependencias rígidas y sin posibilidad de ejecutarse en la web.
+        </p>
+        <p class="cs-body">
+          Decidí abordarlo como un <strong>ejercicio integral de refactorización</strong>: limpiar deuda técnica, estandarizar su ciclo de construcción en Java moderno y construir un motor web interactivo que preservara el alma del juego original.
+        </p>
+
+        <dl class="cs-meta">
+          <div class="cs-meta-row">
+            <dt>Objetivo</dt>
+            <dd>Modernización de escritorio + Port Web multiplataforma</dd>
+          </div>
+          <div class="cs-meta-row">
+            <dt>Stack Escritorio</dt>
+            <dd>Java 21 LTS, JavaFX (Controls, FXML, Media), Maven</dd>
+          </div>
+          <div class="cs-meta-row">
+            <dt>Stack Web</dt>
+            <dd>HTML5, CSS 3D Transforms, JavaScript ES6+ (0 dependencias)</dd>
+          </div>
+          <div class="cs-meta-row">
+            <dt>Distribución</dt>
+            <dd>Motor Web Standalone + App Java 21 LTS</dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- SECCIÓN 2: PROBAR EL JUEGO (LAUNCHER CARD) -->
+      <section class="cs-section" id="demo">
+        <p class="cs-section-label">Demo Interactiva</p>
+        <h2 class="cs-h2">Pruébalo en tu Navegador</h2>
+        <p class="cs-body">
+          Puedes lanzar la versión web completa en una pestaña independiente para comprobar el rendimiento de las animaciones 3D, el control de audio y las distintas temáticas:
+        </p>
+
+        <div class="game-launcher-card">
+          <img src="/v0/assets/images/encuentrados/logo.png" alt="Logo EncuentraDos Pixel" class="game-launcher-logo">
+          <div>
+            <h3 class="game-launcher-title">EncuentraDos Pixel — Web Edition</h3>
+            <p class="game-launcher-desc">
+              Juego de memoria con giros 3D, 4 mazos temáticos (Memes, League of Legends, Comidas, Obras de Arte), temporizador, contador de movimientos y guardado de récords.
+            </p>
+          </div>
+          <div class="game-launcher-actions">
+            <a href="/v0/demo/encuentrados/" target="_blank" rel="noopener noreferrer" class="btn-play-primary">
+              Probar el juego ↗
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 3: REFACTORIZACIÓN Y MAVEN -->
+      <section class="cs-section" id="refactor">
+        <p class="cs-section-label">Deuda Técnica & Refactorización</p>
+        <h2 class="cs-h2">Liberando el Código de IDEs Legados</h2>
+        <p class="cs-body">
+          Uno de los mayores dolores de cabeza en proyectos Java antiguos es el acoplamiento a las herramientas con las que se crearon. El proyecto original contenía carpetas específicas de NetBeans (`nbproject/`), archivos `build.xml` de Ant y manifiestos rígidos. Si alguien clonaba el repositorio en VS Code o IntelliJ, el proyecto no compilaba sin antes reconfigurar manualmente las rutas al SDK de JavaFX.
+        </p>
+        
+        <div class="callout-box">
+          <strong>La Solución</strong>: Eliminación de toda la metadata obsoleta e introducción de un <code>pom.xml</code> limpio con JavaFX 21. Ahora, cualquier desarrollador puede clonar el repositorio y ejecutarlo con <code>F5</code> en VS Code al instante.
+        </div>
+
+        <p class="cs-body">
+          Además, en Java 9+ y Java 21, intentar lanzar directamente una clase que hereda de <code>Application</code> sin pasar parámetros por línea de comandos suele provocar el clásico error de módulos (<em>"JavaFX runtime components are missing"</em>). Para resolverlo de forma elegante, creé una clase de arranque desacoplada:
+        </p>
+
+        <div class="code-box">
+<span class="code-comment">// Launcher.java — Patrón Trampoline para arranque seguro sin flags modulares</span>
+<span class="code-keyword">package</span> tarea09;
+
+<span class="code-keyword">public class</span> <span class="code-func">Launcher</span> {
+    <span class="code-keyword">public static void</span> <span class="code-func">main</span>(String[] args) {
+        Principal.<span class="code-func">main</span>(args);
+    }
+}
+        </div>
+      </section>
+
+      <!-- SECCIÓN: ASEPRITE & CANVAS 2D (PIXEL ART PIPELINE) -->
+      <section class="cs-section" id="pixelart">
+        <p class="cs-section-label">Arte & Pipeline Visual</p>
+        <h2 class="cs-h2">Diseño de Sprites con Aseprite & Renderizado Canvas 2D</h2>
+        <p class="cs-body">
+          Para lograr la estética retro de 16 bits sin perder nitidez al escalar en pantallas modernas de alta resolución, diseñé tanto el anverso ilustrado como el reverso de las cartas con <strong>Aseprite</strong>, optimizando su renderizado con <strong>Canvas 2D y CSS</strong>:
+        </p>
+
+        <!-- Visual Side-by-Side: Front vs Back of the Card -->
+        <div class="pixel-showcase-grid">
+          <div class="card-anatomy-item">
+            <img src="/v0/assets/images/encuentrados/cartas/memes/1.png" alt="Anverso de Carta (Sprite)" class="card-anatomy-preview">
+            <span class="card-anatomy-title">Anverso: Sprite Temático</span>
+            <p class="card-anatomy-desc">
+              Ilustración en cuadrícula de 32x32 píxeles con paleta de color indexada, sombreado manual (<em>dithering</em>) y exportación en PNG con canal alfa limpio.
+            </p>
+          </div>
+          
+          <div class="card-anatomy-item">
+            <img src="/v0/assets/images/encuentrados/reversoCarta.png" alt="Reverso de Carta (Back)" class="card-anatomy-preview">
+            <span class="card-anatomy-title">Reverso: Patrón Retro Arcade</span>
+            <p class="card-anatomy-desc">
+              Diseño de textura pixel-art con marco biselado dorado y patrón geométrico simétrico para evitar cualquier pista visual en posición invertida.
+            </p>
+          </div>
+        </div>
+
+        <p class="cs-body">
+          <strong>Tratamiento de Pixel Art en el Navegador</strong>: Por defecto, los motores de renderizado web aplican interpolación bilineal al escalar gráficos de baja resolución, lo que produce una apariencia borrosa. Para garantizar píxeles nítidos y definidos apliqué dos técnicas clave:
+        </p>
+
+        <ul class="cs-list space-y-2 my-4">
+          <li><strong>CSS Crisp Edges</strong>: Reglas <code>image-rendering: pixelated; image-rendering: crisp-edges;</code> aplicadas al DOM para mantener la geometría de píxeles puros al redimensionar las cartas.</li>
+          <li><strong>Composición en Canvas 2D</strong>: El motor de partículas de confeti opera con <code>ctx.imageSmoothingEnabled = false</code>, asegurando que cada fragmento en movimiento conserve sus aristas nítidas a 60 FPS sin sobrecarga de GPU.</li>
+        </ul>
+      </section>
+
+      <!-- SECCIÓN 4: LA LÓGICA DEL CÓDIGO -->
+      <section class="cs-section" id="logica">
+        <p class="cs-section-label">Estructuras de Datos & Algoritmia</p>
+        <h2 class="cs-h2">Cómo Funciona el Juego por Dentro</h2>
+        <p class="cs-body">
+          La lógica de un Memory Game parece trivial a simple vista, pero requiere un control riguroso de estados para evitar fallos de sincronización cuando el usuario juega rápido:
+        </p>
+
+        <ul class="cs-list space-y-3 my-4">
+          <li>
+            <strong>Generación del Tablero</strong>: En cada partida, se seleccionan 8 cartas al azar de un banco de 16 disponibles, se duplican para formar las 8 parejas (16 cartas en total) y se aplica el algoritmo de Fisher-Yates (`Collections.shuffle`) para distribuir las cartas de forma impredecible.
+          </li>
+          <li>
+            <strong>Bloqueo de UI ante Clics Rápidos (`bloqueoTablero`)</strong>: Si el jugador hace clic en una tercera carta mientras las dos anteriores se están comprobando o dando la vuelta, el evento debe descartarse de inmediato. De lo contrario, se rompería la máquina de estados.
+          </li>
+          <li>
+            <strong>Doble clic en la misma carta</strong>: El código valida que pulsar dos veces sobre la misma posición no se compute erróneamente como pareja ni incremente el contador de intentos.
+          </li>
+        </ul>
+
+        <div class="code-box">
+<span class="code-comment">// MemoriaController.java — Validación de turno y prevención de desincronización</span>
+<span class="code-keyword">if</span> (bloqueoTablero) {
+    <span class="code-keyword">return</span>; <span class="code-comment">// Ignora clics adicionales mientras se resuelve la animación</span>
+}
+
+<span class="code-keyword">if</span> (!primerBotonPulsado) {
+    idBoton1 = indiceCarta;
+    primerBotonPulsado = <span class="code-keyword">true</span>;
+    revelarCarta(idBoton1);
+} <span class="code-keyword">else</span> {
+    <span class="code-keyword">if</span> (indiceCarta == idBoton1) <span class="code-keyword">return</span>; <span class="code-comment">// Evita auto-emparejamiento</span>
+    idBoton2 = indiceCarta;
+    bloqueoTablero = <span class="code-keyword">true</span>; <span class="code-comment">// Bloquea la entrada hasta evaluar</span>
+    
+    esPareja = juego.<span class="code-func">compruebaJugada</span>(idBoton1, idBoton2);
+    finIntento.<span class="code-func">play</span>(); <span class="code-comment">// Espera 1.2s antes de resolver</span>
+}
+        </div>
+      </section>
+
+      <!-- SECCIÓN 5: MOTOR WEB EN VANILLA JS -->
+      <section class="cs-section" id="motor-web">
+        <p class="cs-section-label">Port Web & Rendimiento</p>
+        <h2 class="cs-h2">Un Motor 3D Ligero sin Sobrecarga de Librerías</h2>
+        <p class="cs-body">
+          Para llevar el juego al navegador, decidí no recurrir a frameworks pesados como React o Vue. Un juego de 16 casillas no necesita un Virtual DOM de varios megabytes: el navegador moderno ya cuenta con APIs nativas extraordinariamente potentes.
+        </p>
+
+        <p class="cs-body">
+          Diseñé el motor en <strong>JavaScript ES6+ nativo</strong> estructurado en clases (`JuegoMemoriaWeb` y `MemoriaControllerWeb`), replicando de forma isomórfica la arquitectura orientada a objetos de Java:
+        </p>
+
+        <ul class="cs-list space-y-2 my-4">
+          <li><strong>Giros en 3D con CSS Puro</strong>: Cada carta tiene dos capas (`.card-front` y `.card-back`) dentro de un espacio de perspectiva 3D. La animación de giro a 180° se delega íntegramente a la GPU mediante <code>transform: rotateY(180deg)</code>, garantizando 60 FPS estables incluso en teléfonos móviles modestos.</li>
+          <li><strong>Motor de Confeti en Canvas 2D</strong>: Al ganar la partida, una clase ligera de partículas (`ConfettiEffect`) calcula la velocidad, gravedad y rotación de 120 elementos en pantalla mediante <code>requestAnimationFrame</code>.</li>
+          <li><strong>Persistencia de Récords</strong>: Mediante <code>localStorage</code>, el juego recuerda el menor número de intentos y el mejor tiempo por cada temática y dificultad.</li>
+        </ul>
+
+        <div class="card-deck-preview">
+          <div class="deck-sample-card">
+            <img src="/v0/assets/images/encuentrados/cartas/leagueoflegends/1.png" alt="League of Legends">
+            <p class="deck-sample-title">League of Legends</p>
+          </div>
+          <div class="deck-sample-card">
+            <img src="/v0/assets/images/encuentrados/cartas/memes/1.png" alt="Memes">
+            <p class="deck-sample-title">Memes</p>
+          </div>
+          <div class="deck-sample-card">
+            <img src="/v0/assets/images/encuentrados/cartas/comidas/1.png" alt="Comidas">
+            <p class="deck-sample-title">Comidas</p>
+          </div>
+          <div class="deck-sample-card">
+            <img src="/v0/assets/images/encuentrados/cartas/obrasdearte/1.png" alt="Obras de Arte">
+            <p class="deck-sample-title">Obras de Arte</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 6: DETALLES DE UX & AUDIO -->
+      <section class="cs-section" id="ux-audio">
+        <p class="cs-section-label">Experiencia de Usuario</p>
+        <h2 class="cs-h2">Empatía con el Usuario: Audio Granular & Assets</h2>
+        <p class="cs-body">
+          Un detalle clave de calidad de vida al jugar es el control del sonido. A muchos usuarios les encanta escuchar el efecto de acierto o fallo al voltear cartas, pero prefieren apagar la música de fondo para escuchar sus propias canciones o no saturarse.
+        </p>
+        <p class="cs-body">
+          En lugar de un simple botón de silencio general, implementé <strong>canales de control independientes</strong> tanto en JavaFX como en Web:
+        </p>
+        <ul class="cs-list space-y-2 my-4">
+          <li><strong>Música (ON / OFF)</strong>: Silencia únicamente el hilo musical de fondo sin interrumpir los efectos.</li>
+          <li><strong>Sonidos (ON / OFF)</strong>: Controla los efectos de interacción acústica.</li>
+          <li><strong>Silenciar Todo</strong>: Botón de acceso rápido para silenciar la aplicación por completo.</li>
+        </ul>
+        <p class="text-xs font-mono text-muted mt-2">
+          <em>Nota de desarrollo:</em> Los recursos de audio originales se sustituyeron por una pista cálida de dominio público (CC0) para que el repositorio sea 100% libre de restricciones de licencia.
+        </p>
+      </section>
+
+      <!-- SECCIÓN 7: LECCIONES APRENDIDAS -->
+      <section class="cs-section" id="aprendizajes">
+        <p class="cs-section-label">Conclusiones</p>
+        <h2 class="cs-h2">Lo que Aprendí en este Proyecto</h2>
+        <p class="cs-body">
+          Refactorizar este proyecto me permitió poner en práctica principios fundamentales de desarrollo:
+        </p>
+        <ul class="cs-list space-y-2 my-4">
+          <li><strong>Apreciar la portabilidad</strong>: Un proyecto que requiere pasos manuales complejos para compilar es un proyecto frágil. La automatización con Maven y configuraciones limpias de VS Code devuelven la vida al software.</li>
+          <li><strong>Elegir la herramienta adecuada sin caer en el sobre-ingeniería</strong>: No todo proyecto web necesita frameworks pesados. Entender a fondo JavaScript moderno, el DOM y CSS 3D permite crear experiencias más rápidas y sostenibles.</li>
+          <li><strong>Cuidar la experiencia del usuario</strong>: Detalles como la prevención de desincronización por clics rápidos o el control de audio marcan la diferencia entre una maqueta y una aplicación pulida.</li>
+        </ul>
+      </section>
+
+      <!-- Project Cross-Navigation Footer -->
+      <footer class="cs-project-nav">
+        <p class="cs-project-nav-header">Explorar más proyectos</p>
+        <div class="cs-project-nav-grid">
+          <!-- Previous: Catfeina -->
+          <a href="/v0/work/catfeina" class="cs-nav-card prev">
+            <div>
+              <span class="cs-nav-card-label">← Proyecto Anterior</span>
+              <p class="cs-nav-card-title">Catfeina</p>
+              <p class="cs-nav-card-desc">Producción Real · catfeina.de & Node.js ACID</p>
+            </div>
+          </a>
+
+          <!-- Next: Radiant -->
+          <a href="/v0/work/healthtech" class="cs-nav-card next">
+            <div>
+              <span class="cs-nav-card-label">Siguiente Proyecto →</span>
+              <p class="cs-nav-card-title">Radiant</p>
+              <p class="cs-nav-card-desc">Sanofi · HealthTech & NLP Clínico en FHIR</p>
+            </div>
+          </a>
+        </div>
+      </footer>
+
+    </main>
+
+  </div>
+
+  </body>
+</html>

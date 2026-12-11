@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RADIANT — Caso de estudio · Ana Isabel Navarro</title>
+<meta name="description" content="Sistema de soporte a la decisión para dermatitis atópica pediátrica: NLP sobre texto clínico, FHIR, anonimización y portal médico.">
+<meta name="theme-color" content="#F6F4EF">
+<script>document.documentElement.classList.add("js");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%231E4B3F'/><text y='72' x='50' text-anchor='middle' font-family='Georgia,serif' font-size='62' fill='%23F6F4EF'>A</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+<script src="../assets/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<header class="masthead">
+  <div class="masthead__inner">
+    <span class="masthead__name">Ana Isabel Navarro Jiménez</span>
+    <nav class="masthead__nav" aria-label="Principal">
+      <a href="../index.html#proyectos">Proyectos</a>
+      <a href="../index.html#experimentos">Experimentos</a>
+      <a href="../index.html#sobre-mi">Sobre mí</a>
+      <a href="../index.html#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <article class="case">
+
+    <header class="case__header">
+      <a class="case__back" href="../index.html#proyectos"><span aria-hidden="true">←</span> Proyectos</a>
+      <p class="eyebrow">Caso de estudio · 2026</p>
+      <h1 class="case__title">RADIANT</h1>
+      <p class="case__sub">Soporte a la decisión en dermatitis atópica pediátrica</p>
+      <dl class="case__meta">
+        <div><dt>Rol</dt><dd>Autora única: diseño técnico, datos, modelo, API, portal e infraestructura</dd></div>
+        <div><dt>Contexto</dt><dd>Reto de formación Sanofi × Saturno Academy. No remunerado</dd></div>
+        <div><dt>Stack</dt><dd>Python, FastAPI, React 19, TypeScript, MLflow, FHIR R4, AWS, Terraform</dd></div>
+        <div><dt>Estado</dt><dd>Funcional con datos sintéticos. <a href="radiant-demo.html">Demo interactiva disponible</a></dd></div>
+      </dl>
+    </header>
+
+    <div class="case__body prose">
+
+      <h2>El problema</h2>
+      <p>
+        La dermatitis atópica moderada-severa en niños se diagnostica tarde con frecuencia.
+        No porque falte información, sino porque está enterrada: el pediatra tiene cinco
+        minutos de consulta y el dato relevante vive en notas de texto libre, dispersas y
+        sin estructura.
+      </p>
+      <p>
+        La consecuencia es un infradiagnóstico que retrasa la derivación al especialista y,
+        con ella, el acceso a tratamiento. Un problema de atención, no de tecnología.
+      </p>
+
+      <h2>La restricción que definió el diseño</h2>
+      <p>
+        Un sistema así no puede permitirse el lujo de acertar sin explicar. Si el modelo
+        levanta una alerta, el pediatra necesita ver la evidencia exacta que la provocó
+        —escalado de corticoide, impacto en el sueño, refractariedad— y decidir si la acepta.
+      </p>
+      <p>
+        De ahí tres decisiones que atraviesan todo el proyecto: <strong>no diagnosticar</strong>
+        (solo sugerir derivación), <strong>no usar datos reales</strong> (todo sintético,
+        reproducible con semilla) y <strong>no ocultar los fallos</strong> (un criterio de
+        aceptación que no se cumple se documenta, no se maquilla).
+      </p>
+
+      <h2>Cómo está construido</h2>
+      <div class="diagram" role="img" aria-label="Arquitectura en cinco capas: generación de datos sintéticos, ingesta y anonimización, modelo de datos FHIR y scoring, API y portal, MLOps e infraestructura">
+        <div class="diagram__row">
+          <span class="diagram__label">01</span>
+          <div class="diagram__node"><strong>Datos sintéticos</strong><span>Generador reproducible: 1 000 pacientes, notas en español, comorbilidades y verdad de terreno</span></div>
+        </div>
+        <div class="diagram__row">
+          <span class="diagram__label">02</span>
+          <div class="diagram__node"><strong>Ingesta y anonimización</strong><span>Presidio + spaCy con reconocedores propios para DNI, NHC, teléfonos y direcciones</span></div>
+        </div>
+        <div class="diagram__row">
+          <span class="diagram__label">03</span>
+          <div class="diagram__node"><strong>FHIR R4 y scoring</strong><span>Modelo clínico estándar y motor de puntuación con evidencias citables</span></div>
+        </div>
+        <div class="diagram__row">
+          <span class="diagram__label">04</span>
+          <div class="diagram__node"><strong>API y portal</strong><span>FastAPI + React 19, autenticación OIDC, accesibilidad auditada, E2E con Playwright</span></div>
+        </div>
+        <div class="diagram__row">
+          <span class="diagram__label">05</span>
+          <div class="diagram__node"><strong>MLOps e infraestructura</strong><span>MLflow para experimentos y reentrenamiento; Terraform sobre AWS (S3, Comprehend, SageMaker)</span></div>
+        </div>
+      </div>
+
+      <h2>Decisiones que defendería en una revisión</h2>
+
+      <h3>Anonimizar con reglas, no con un LLM</h3>
+      <p>
+        La tentación era pasar las notas por un modelo generativo y pedirle que borrase los
+        datos personales. Lo descarté: un anonimizador tiene que ser determinista, auditable
+        y barato de ejecutar en cada lote. Presidio con reconocedores propios permite saber
+        exactamente qué regla falló y por qué.
+      </p>
+
+      <h3>FHIR como contrato, no como adorno</h3>
+      <p>
+        El sistema podía funcionar con un JSON propio. Pero si algún día tiene que hablar con
+        una historia clínica real, el coste de traducir después es mayor que el de modelar
+        ahora. FHIR R4 obliga a pensar en pacientes, observaciones y condiciones con nombres
+        que el resto del sector ya entiende.
+      </p>
+
+      <h3>Separar desarrollo de test, también en los datos</h3>
+      <p>
+        Ajustar los reconocedores contra el mismo conjunto con el que se evalúan infla el
+        resultado y engaña. Escribí un conjunto de desarrollo distinto del de evaluación para
+        que la métrica final fuese honesta, aunque saliera peor.
+      </p>
+
+      <h2>Resultados medidos</h2>
+      <p>
+        Evaluación de anonimización sobre 45 notas escritas a mano, con 46 datos personales
+        repartidos en seis categorías. El criterio de aceptación exigía un recall mínimo del
+        95 %.
+      </p>
+
+      <table class="data-table">
+        <caption>Recall por tipo de dato · medición del 3 de diciembre de 2026</caption>
+        <thead>
+          <tr><th scope="col">Tipo</th><th scope="col">Detectados</th><th scope="col">Recall</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">PERSON</th><td>14 / 15</td><td>93,3 %</td></tr>
+          <tr><th scope="row">EMAIL</th><td>5 / 5</td><td>100 %</td></tr>
+          <tr><th scope="row">NHC</th><td>2 / 5</td><td>40 %</td></tr>
+          <tr><th scope="row">TELÉFONO</th><td>3 / 9</td><td>33,3 %</td></tr>
+          <tr><th scope="row">DIRECCIÓN</th><td>2 / 6</td><td>33,3 %</td></tr>
+          <tr><th scope="row">DNI</th><td>0 / 6</td><td>0 %</td></tr>
+        </tbody>
+        <tfoot>
+          <tr><th scope="row">Total</th><td>26 / 46</td><td>56,5 %</td></tr>
+        </tfoot>
+      </table>
+
+      <h2>Lo que no funciona</h2>
+      <p>
+        El 56,5 % no llega al 95 % exigido. El sistema, tal como está, no es publicable para
+        datos reales. Las causas están identificadas y son de formato, no de concepto:
+      </p>
+      <ul>
+        <li>DNI con espacio o guion (<code>12345678 Z</code>, <code>87654321-R</code>): el reconocedor espera el formato sin separadores.</li>
+        <li>Teléfonos fijos y con separadores: solo se detectan móviles de nueve dígitos sin espacios.</li>
+        <li>Direcciones abreviadas (<code>C/</code>, <code>Avda.</code>) o con piso.</li>
+        <li>NHC con formatos distintos de <code>NHC-0000000</code>.</li>
+        <li>Nombres de pila sin contexto suficiente para el modelo de spaCy.</li>
+      </ul>
+      <p>
+        Sobre el conjunto sintético generado por el propio sistema el recall era del 100 %.
+        Esa cifra era optimista y por eso no la uso como resultado: los patrones se habían
+        diseñado con las mismas plantillas que el generador. El conjunto escrito a mano es el
+        que se parece al riesgo real.
+      </p>
+
+      <h2>Qué haría distinto</h2>
+      <p>
+        Empezaría por el conjunto de evaluación antes de escribir el anonimizador. Tener 45
+        notas hostiles desde el primer día habría orientado los reconocedores hacia los
+        formatos que fallan, en lugar de hacia los que ya funcionaban. También habría
+        versionado el conjunto con etiquetas revisadas por una segunda persona: sin doble
+        anotación, el recall mide mi criterio, no la realidad.
+      </p>
+
+      <h2>Siguiente paso</h2>
+      <p>
+        Cerrar el gap de anonimización hasta el 95 %, desplegar una demo pública con datos
+        sintéticos y publicar el repositorio con el README técnico completo.
+      </p>
+
+    </div>
+
+    <nav class="case__foot" aria-label="Navegación de casos">
+      <a class="link-arrow" href="../index.html#proyectos"><span aria-hidden="true">←</span> Volver a proyectos</a>
+      <a class="link-quiet" href="radiant-demo.html">Probar la demo <span aria-hidden="true">↗</span></a>
+      <a class="link-quiet" href="catfeina.html">Siguiente: Catfeina <span aria-hidden="true">→</span></a>
+    </nav>
+
+  </article>
+</main>
+
+<footer class="footer">
+  <div class="footer__inner">
+    <p>© <span id="year">2026</span> Ana Isabel Navarro Jiménez</p>
+    <p>Hecho a mano. Sin plantilla.</p>
+  </div>
+</footer>
+
+</body>
+</html>

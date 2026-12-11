@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catfeina — Caso de estudio · Ana Isabel Navarro</title>
+<meta name="description" content="Plataforma fullstack de gestión para un centro integral: tienda, pagos, reservas, eventos y adopciones con control de acceso por roles.">
+<meta name="theme-color" content="#F6F4EF">
+<script>document.documentElement.classList.add("js");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%231E4B3F'/><text y='72' x='50' text-anchor='middle' font-family='Georgia,serif' font-size='62' fill='%23F6F4EF'>A</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+<script src="../assets/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<header class="masthead">
+  <div class="masthead__inner">
+    <span class="masthead__name">Ana Isabel Navarro Jiménez</span>
+    <nav class="masthead__nav" aria-label="Principal">
+      <a href="../index.html#proyectos">Proyectos</a>
+      <a href="../index.html#experimentos">Experimentos</a>
+      <a href="../index.html#sobre-mi">Sobre mí</a>
+      <a href="../index.html#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <article class="case">
+
+    <header class="case__header">
+      <a class="case__back" href="../index.html#proyectos"><span aria-hidden="true">←</span> Proyectos</a>
+      <p class="eyebrow">Caso de estudio · 2025–2026</p>
+      <h1 class="case__title">Catfeina</h1>
+      <p class="case__sub">Plataforma de gestión para un centro integral</p>
+      <dl class="case__meta">
+        <div><dt>Rol</dt><dd>Autora: arquitectura, backend, frontend y despliegue</dd></div>
+        <div><dt>Contexto</dt><dd>Proyecto final de Grado Superior en DAW</dd></div>
+        <div><dt>Stack</dt><dd>Node.js, Express, MySQL, JavaScript ES6+, Tailwind, Docker</dd></div>
+        <div><dt>Estado</dt><dd>En producción · <a href="https://catfeina.de/" target="_blank" rel="noopener">catfeina.de ↗</a></dd></div>
+      </dl>
+    </header>
+
+    <div class="case__body prose">
+
+      <h2>El problema</h2>
+      <p>
+        Un centro con tienda, eventos, espacio de coworking y adopciones gestionaba cada área
+        por separado: una hoja de cálculo para las reservas, mensajes para los pedidos y una
+        cuenta de correo para las solicitudes de adopción. El coste no era técnico, era
+        operativo: nadie tenía una visión completa y los permisos dependían de la buena fe.
+      </p>
+
+      <h2>Qué resuelve</h2>
+      <p>
+        Una sola aplicación con cinco áreas y tres perfiles de usuario. El cliente compra y
+        reserva; el personal gestiona pedidos, eventos y adopciones; la administración controla
+        usuarios y catálogo. Todo pasa por la misma base de datos y las mismas reglas.
+      </p>
+
+      <div class="diagram" role="img" aria-label="Módulos del sistema: tienda y pagos, eventos, coworking, adopciones y administración de usuarios, sobre una capa común de autenticación y permisos">
+        <div class="diagram__row">
+          <span class="diagram__label">A</span>
+          <div class="diagram__node"><strong>Tienda y pagos</strong><span>Catálogo, carrito, pasarela de pago y historial de pedidos</span></div>
+        </div>
+        <div class="diagram__row">
+          <span class="diagram__label">B</span>
+          <div class="diagram__node"><strong>Eventos y coworking</strong><span>Calendario, reservas de espacio y control de aforo</span></div>
+        </div>
+        <div class="diagram__row">
+          <span class="diagram__label">C</span>
+          <div class="diagram__node"><strong>Adopciones</strong><span>Solicitudes, estados y perfiles de animales</span></div>
+        </div>
+        <div class="diagram__row">
+          <span class="diagram__label">D</span>
+          <div class="diagram__node"><strong>Identidad y permisos</strong><span>RBAC transversal: cliente, personal y administración</span></div>
+        </div>
+      </div>
+
+      <h2>Decisiones</h2>
+
+      <h3>Los permisos van en el modelo, no en la interfaz</h3>
+      <p>
+        Ocultar un botón no es seguridad. Cada ruta del servidor comprueba el rol antes de
+        tocar la base de datos; la interfaz solo refleja lo que el servidor ya permite. Es la
+        diferencia entre una demo y un sistema que puede estar expuesto a internet.
+      </p>
+
+      <h3>Docker desde el principio</h3>
+      <p>
+        El proyecto tenía que poder levantarse en otra máquina sin instrucciones de veinte
+        pasos. Con contenedores, la base de datos y la aplicación arrancan igual en mi equipo
+        y en el servidor, y el despliegue deja de ser un ritual.
+      </p>
+
+      <h3>Un framework de CSS, no un sistema de diseño propio</h3>
+      <p>
+        Con el alcance que tenía, escribir un sistema de diseño desde cero era tiempo robado
+        al producto. Tailwind resolvía la interfaz y me dejaba concentrarme en la lógica de
+        negocio. Hoy tomaría otra decisión para un producto con vida larga, pero para este
+        proyecto fue la correcta.
+      </p>
+
+      <h2>Estado y aprendizajes</h2>
+      <p>
+        La aplicación está en producción y en uso. Lo que falta es instrumentación: no hay
+        métricas de uso, y sin ellas no puedo afirmar cuánto ha mejorado la operación. Ese es
+        el primer hueco que cerraría si el proyecto siguiera creciendo.
+      </p>
+      <p>
+        Lo que me llevo: el código que importa no es el que se ve, es el que decide quién
+        puede hacer qué.
+      </p>
+
+    </div>
+
+    <nav class="case__foot" aria-label="Navegación de casos">
+      <a class="link-arrow" href="../index.html#proyectos"><span aria-hidden="true">←</span> Volver a proyectos</a>
+      <a class="link-quiet" href="radiant.html">Anterior: RADIANT <span aria-hidden="true">→</span></a>
+    </nav>
+
+  </article>
+</main>
+
+<footer class="footer">
+  <div class="footer__inner">
+    <p>© <span id="year">2026</span> Ana Isabel Navarro Jiménez</p>
+    <p>Hecho a mano. Sin plantilla.</p>
+  </div>
+</footer>
+
+</body>
+</html>

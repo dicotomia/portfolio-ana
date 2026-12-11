@@ -1,0 +1,16 @@
+# Dependencias y artefactos de herramientas
+node_modules/
+.agents/
+_bmad/
+_bmad-output/
+skills-lock.json
+.bmad-help-setup-modules.toml
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporales
+*.tmp
+*.log

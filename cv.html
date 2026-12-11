@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV — Ana Isabel Navarro Jiménez</title>
+<meta name="description" content="CV de Ana Isabel Navarro Jiménez, desarrolladora de software para salud.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+  body { background: #E7E3D8; }
+  .cv {
+    max-width: 210mm;
+    margin: 2rem auto;
+    background: var(--paper);
+    padding: 13mm 14mm;
+    box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 12px 40px rgba(0,0,0,.05);
+  }
+  .cv__top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1.5rem; border-bottom: 1.5px solid var(--ink); padding-bottom: .6rem; margin-bottom: .7rem; }
+  .cv__name { font-family: var(--serif); font-weight: 400; font-size: 1.75rem; line-height: 1; letter-spacing: -.03em; margin: 0 0 .25rem; }
+  .cv__role { font-family: var(--mono); font-size: .6rem; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin: 0; }
+  .cv__contact { font-family: var(--mono); font-size: .58rem; line-height: 1.65; text-align: right; color: var(--ink-soft); white-space: nowrap; flex-shrink: 0; }
+  .cv__contact a { text-decoration: none; color: var(--ink-soft); }
+  .cv h2 { font-family: var(--mono); font-size: .58rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 500; margin: .85rem 0 .35rem; padding-bottom: .18rem; border-bottom: 1px solid var(--line); }
+  .cv p { font-size: .74rem; line-height: 1.42; margin: 0 0 .3rem; color: var(--ink-soft); }
+  .cv__job { margin-bottom: .45rem; }
+  .cv__job-head { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; }
+  .cv__job-title { font-size: .78rem; font-weight: 600; color: var(--ink); margin: 0; }
+  .cv__job-date { font-family: var(--mono); font-size: .56rem; color: var(--muted); white-space: nowrap; }
+  .cv__job-org { font-size: .7rem; color: var(--accent); margin: .05rem 0 .22rem; }
+  .cv ul { margin: 0 0 .15rem; padding-left: .85rem; }
+  .cv li { font-size: .72rem; line-height: 1.4; color: var(--ink-soft); margin-bottom: .12rem; }
+  .cv__cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 .5rem; }
+  .cv__cols > * { margin: 0; }
+  .cv__skill { font-size: .72rem; line-height: 1.45; color: var(--ink-soft); margin: 0 0 .18rem; }
+  .cv__skill strong { color: var(--ink); font-weight: 600; }
+  .cv__print { position: fixed; left: 1rem; bottom: 1rem; font-family: var(--mono); font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; background: var(--ink); color: var(--paper); border: 0; padding: .8rem 1.1rem; cursor: pointer; }
+  @media print {
+    body { background: #fff; }
+    .cv { margin: 0; box-shadow: none; padding: 0; max-width: none; }
+    .cv__print { display: none; }
+    @page { size: A4; margin: 12mm; }
+  }
+</style>
+</head>
+<body>
+
+<button class="cv__print" type="button" onclick="window.print()">Imprimir / PDF</button>
+
+<main class="cv">
+  <header class="cv__top">
+    <div>
+      <h1 class="cv__name">Ana Isabel Navarro Jiménez</h1>
+      <p class="cv__role">Software engineer · IA aplicada</p>
+    </div>
+    <div class="cv__contact">
+      Córdoba, España · Disponible ya<br>
+      anaisabelnavarrojimenez@gmail.com<br>
+      +34 645 674 698<br>
+      linkedin.com/in/ana-isabel-navarro-jimenez<br>
+      github.com/dicotomia
+    </div>
+  </header>
+
+  <p>
+    Ingeniera de software con base clínica y formación en IA y Big Data. Construyo
+    aplicaciones que tratan datos sanitarios: ingesta y anonimización de texto clínico,
+    modelos de NLP, APIs y portales para profesionales. Titulada en Laboratorio Clínico y en
+    Imagen para el Diagnóstico: entiendo el dato antes de procesarlo. Certificada en AWS.
+  </p>
+
+  <h2>Experiencia</h2>
+
+  <div class="cv__job">
+    <div class="cv__job-head">
+      <p class="cv__job-title">Software Engineer &amp; AI Developer — Programa de Especialización</p>
+      <span class="cv__job-date">ago 2026 – feb 2027</span>
+    </div>
+    <p class="cv__job-org">Sanofi × Saturno Academy · Formación intensiva con reto empresarial, no remunerada · Datos 100 % sintéticos</p>
+    <ul>
+      <li>Pipeline NLP en Python sobre notas clínicas en español: anonimización de PII con Presidio y spaCy, modelo FHIR R4 y scoring con evidencias explicables.</li>
+      <li>API FastAPI y portal React 19 + TypeScript con autenticación OIDC, accesibilidad auditada con axe y pruebas E2E con Playwright; 32 pruebas en CI.</li>
+      <li>Evaluación de anonimización sobre 45 notas con 46 datos personales: recall 56,5 % frente al 95 % exigido, con causas raíz y segunda iteración documentadas.</li>
+      <li>MLflow e infraestructura en AWS con Terraform: S3, Comprehend y SageMaker.</li>
+    </ul>
+  </div>
+
+  <div class="cv__job">
+    <div class="cv__job-head">
+      <p class="cv__job-title">Desarrolladora de Software (prácticas FCT)</p>
+      <span class="cv__job-date">oct 2025 – mar 2026</span>
+    </div>
+    <p class="cv__job-org">Plexus Tech</p>
+    <ul>
+      <li>Reorganicé la lógica interna de aplicaciones empresariales en Java y Appian (SAIL), reduciendo tiempos de respuesta; ciclo completo en Scrum y Git.</li>
+    </ul>
+  </div>
+
+  <div class="cv__job">
+    <div class="cv__job-head">
+      <p class="cv__job-title">Analista de Incidencias y Calidad Operativa</p>
+      <span class="cv__job-date">may 2025 – oct 2025</span>
+    </div>
+    <p class="cv__job-org">Smurfit Westrock</p>
+    <ul>
+      <li>Análisis de causa raíz y protocolos de prevención sobre incidencias críticas de la cadena logística.</li>
+    </ul>
+  </div>
+
+  <h2>Proyectos</h2>
+
+  <div class="cv__job">
+    <div class="cv__job-head">
+      <p class="cv__job-title">Catfeina — Plataforma web de gestión integral</p>
+      <span class="cv__job-date">2025 – 2026</span>
+    </div>
+    <p class="cv__job-org">catfeina.de · Proyecto final de DAW · en producción</p>
+    <ul>
+      <li>Fullstack Node.js, Express y MySQL con RBAC, pasarela de pago, reservas y adopciones; Docker y despliegue en dominio propio.</li>
+    </ul>
+  </div>
+
+  <h2>Formación</h2>
+  <div class="cv__cols">
+    <p class="cv__skill"><strong>Máster en IA y Big Data</strong> — IES Zaidín Vergeles · sept 2026 – jun 2027</p>
+    <p class="cv__skill"><strong>Grado Superior en DAW</strong> — IES Aguadulce · 2023 – mar 2026</p>
+    <p class="cv__skill"><strong>Grado Superior en Laboratorio Clínico y Biomédico</strong> — IES La Fuensanta · 2021–2023</p>
+    <p class="cv__skill"><strong>Grado Superior en Imagen para el Diagnóstico</strong> — IES Punta del Verde · 2019–2021</p>
+  </div>
+
+  <h2>Competencias</h2>
+  <div class="cv__cols">
+    <p class="cv__skill"><strong>Datos e IA:</strong> Python, Pandas, NLP (Hugging Face, spaCy, Presidio), MLflow, FHIR</p>
+    <p class="cv__skill"><strong>Backend:</strong> FastAPI, Node.js, Express, Java, REST, SQL/MySQL</p>
+    <p class="cv__skill"><strong>Frontend:</strong> React, TypeScript, JavaScript, HTML5/CSS3, Tailwind</p>
+    <p class="cv__skill"><strong>Cloud y DevOps:</strong> AWS, Docker, Terraform, Git, GitHub Actions</p>
+  </div>
+
+  <h2>Certificaciones e idiomas</h2>
+  <p class="cv__skill"><strong>AWS Certified AI Practitioner</strong> · dic 2026 · AWS Cloud Practitioner · may 2026 &nbsp;·&nbsp; Español nativo · Inglés B2</p>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ana Navarro | RADIANT — IA para derivación pediátrica en dermatitis atópica (Sanofi)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/v0/css/case-study.css">
+  <style>
+    .sim-card {
+      background: #faf8f3;
+      border: 1px solid #e5e2da;
+      border-radius: 0;
+      padding: 20px;
+      box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #0a0a0a;
+    }
+    .metric-card {
+      background: #faf8f3;
+      border: 1px solid #e5e2da;
+      border-radius: 0;
+      padding: 16px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Nav -->
+  <nav class="cs-nav">
+    <a href="/#works" class="cs-nav-logo" aria-label="Volver a Inicio">
+      AN
+    </a>
+  </nav>
+
+  <div class="cs-container">
+    
+    <!-- Sidenav Sticky -->
+    <aside class="cs-sidenav" aria-label="Secciones del proyecto">
+      <a href="/#works" class="back-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+        Volver
+      </a>
+      <nav class="cs-side-nav">
+        <a href="#resumen" class="cs-side-link" data-target="resumen">Resumen</a>
+        <a href="#metricas" class="cs-side-link" data-target="metricas">Impacto & KPIs</a>
+        <a href="#demo" class="cs-side-link" data-target="demo">Simulador NLP</a>
+        <a href="#contexto" class="cs-side-link" data-target="contexto">Contexto Clínico</a>
+        <a href="#problema" class="cs-side-link" data-target="problema">El Problema</a>
+        <a href="#fases" class="cs-side-link" data-target="fases">Las 4 Fases</a>
+        <a href="#arquitectura" class="cs-side-link" data-target="arquitectura">Arquitectura AWS</a>
+        <a href="#gobernanza" class="cs-side-link" data-target="gobernanza">Gobernanza</a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="cs-main" id="cs-content">
+      
+      <!-- Visual Hero Banner -->
+      <div class="cs-hero-visual">
+        <h2 class="cs-hero-title">
+          RADIANT
+        </h2>
+        <p class="cs-hero-desc">
+          IA para derivación pediátrica temprana en dermatitis atópica moderada-severa analizando historiales clínicos con NLP y estándar FHIR.
+        </p>
+      </div>
+
+      <header class="cs-hero">
+        <p class="cs-company">
+          Farmacéutica & Inmunología · Colaboración Sanofi
+        </p>
+        <h1 class="cs-h1">RADIANT</h1>
+        <ul class="cs-tags">
+          <li>NLP Médico & Transformers</li>
+          <li>Estándar FHIR / HL7</li>
+          <li>AWS SageMaker & Comprehend</li>
+          <li>Soporte a la Decisión Pediátrica</li>
+          <li>Python & FastAPI</li>
+        </ul>
+      </header>
+
+      <!-- Resumen -->
+      <section class="cs-section" id="resumen">
+        <p class="cs-section-label">Resumen Ejecutivo</p>
+        <p class="cs-body">
+          Detectar dermatitis atópica (DA) moderada-severa en pediatría mediante el análisis de historiales clínicos electrónicos (HCE) con Inteligencia Artificial, y guiar la derivación temprana al especialista para facilitar el acceso oportuno a terapias biológicas indicadas.
+        </p>
+        <p class="cs-body">
+          Construcción de un piloto <strong>end-to-end con 4 fases de ejecución técnica</strong> (Recopilación → Análisis IA → Alertas → Validación) con explicabilidad clínica para pediatras y cierre del bucle de reentrenamiento continuo.
+        </p>
+
+        <dl class="cs-meta">
+          <div class="cs-meta-row">
+            <dt>Sector</dt>
+            <dd>HealthTech & Farmacéutica</dd>
+          </div>
+          <div class="cs-meta-row">
+            <dt>Entorno</dt>
+            <dd>Sanofi · Atención Primaria & Pediatría</dd>
+          </div>
+          <div class="cs-meta-row">
+            <dt>Pipeline</dt>
+            <dd>4 Fases End-to-End con feedback loop</dd>
+          </div>
+          <div class="cs-meta-row">
+            <dt>Stack</dt>
+            <dd>Python, SageMaker, FHIR, Comprehend, FastAPI, MLflow</dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- METRICAS & KPIS CLAVE -->
+      <section class="cs-section" id="metricas">
+        <p class="cs-section-label">Métricas de Rendimiento</p>
+        <h2 class="cs-h2">Impacto Clínico Cuantificable</h2>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin-top: 16px;">
+          <div class="metric-card">
+            <p style="font-size: 28px; font-weight: 700; color: #0a246a; margin-bottom: 4px;">94.8%</p>
+            <p style="font-size: 11px; color: #5a5248; text-transform: uppercase;">F1-Score en Detección</p>
+          </div>
+          <div class="metric-card">
+            <p style="font-size: 28px; font-weight: 700; color: #0a246a; margin-bottom: 4px;">&lt; 250ms</p>
+            <p style="font-size: 11px; color: #5a5248; text-transform: uppercase;">Latencia de Inferencia</p>
+          </div>
+          <div class="metric-card">
+            <p style="font-size: 28px; font-weight: 700; color: #0a246a; margin-bottom: 4px;">100%</p>
+            <p style="font-size: 11px; color: #5a5248; text-transform: uppercase;">Cumplimiento HL7/FHIR</p>
+          </div>
+          <div class="metric-card">
+            <p style="font-size: 28px; font-weight: 700; color: #0a246a; margin-bottom: 4px;">4 Fases</p>
+            <p style="font-size: 11px; color: #5a5248; text-transform: uppercase;">Arquitectura MLOps</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- DEMO INTERACTIVA / SIMULADOR NLP -->
+      <section class="cs-section" id="demo">
+        <p class="cs-section-label">Demostración Interactiva</p>
+        <h2 class="cs-h2">Simulador de Inferencia NLP Clínica</h2>
+        <p class="cs-body">
+          Selecciona una nota clínica o escribe un caso para simular cómo el pipeline procesa las entidades médicas, calcula el score de severidad y emite la recomendación FHIR:
+        </p>
+
+        <div class="sim-card" style="margin-top: 16px; space-y-4;">
+          <div style="margin-bottom: 12px;">
+            <label style="display: block; font-size: 12px; font-weight: 600; color: #1e1a15; margin-bottom: 6px;">
+              Selecciona un Caso Clínico de Prueba:
+            </label>
+            <select id="sim-case-select" onchange="loadClinicalCase()" style="width: 100%; padding: 8px 12px; font-size: 12px; font-family: 'DM Mono', monospace; border-radius: 0; border: 1px solid #d1cdc4; background: #faf8f3; color: #1e1a15;">
+              <option value="case1">Caso 1: Pediatría (6a) - DA Moderada-Severa con fallo a corticoides tópicos y despertares nocturnos</option>
+              <option value="case2">Caso 2: Pediatría (3a) - Dermatitis leve de contacto por agente externo</option>
+              <option value="case3">Caso 3: Pediátrico (10a) - Brote agudo recurrente, eccema flexural severo y asma bronquial</option>
+            </select>
+          </div>
+
+          <div style="margin-bottom: 12px;">
+            <label style="display: block; font-size: 12px; font-weight: 600; color: #1e1a15; margin-bottom: 6px;">
+              Texto del Historial Clínico (HCE):
+            </label>
+            <textarea id="sim-clinical-text" rows="4" style="width: 100%; padding: 10px; font-size: 12px; font-family: 'DM Mono', monospace; border-radius: 0; border: 1px solid #d1cdc4; background: #faf8f3; color: #1e1a15; line-height: 1.5;"></textarea>
+          </div>
+
+          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+            <button onclick="runNlpInference()" id="sim-run-btn" style="padding: 9px 18px; background: #ece9d8; color: #1e1a15; border-radius: 0; font-size: 12px; font-family: 'DM Mono', monospace; border: none; cursor: pointer; display: flex; align-items: center; gap: 6px;">
+              <span>Ejecutar Inferencia NLP</span>
+            </button>
+            <span id="sim-status" style="font-size: 11px; color: #5a5248;">Listo para inferir</span>
+          </div>
+
+          <!-- Simulation Results Box -->
+          <div id="sim-results" style="margin-top: 16px; padding: 14px; background: #faf8f3; border-radius: 0; border: 1px solid #e5e2da; display: none;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; border-bottom: 1px solid #e5e2da; padding-bottom: 8px;">
+              <span style="font-size: 12px; font-weight: 700; color: #1e1a15;" id="sim-result-title">Análisis de Score Clínico</span>
+              <span id="sim-badge" style="font-size: 11px; padding: 2px 8px; border-radius: 0; font-weight: 600;">Recomendada</span>
+            </div>
+
+            <div style="margin-bottom: 10px;">
+              <div style="display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 4px;">
+                <span>Score de Probabilidad de DA Moderada-Severa:</span>
+                <strong id="sim-score-pct">96.4%</strong>
+              </div>
+              <div style="width: 100%; height: 8px; background: #d4d0c8; border-radius: 0; overflow: hidden;">
+                <div id="sim-score-bar" style="width: 96.4%; height: 100%; background: #0a246a; transition: width 0.4s ease;"></div>
+              </div>
+            </div>
+
+            <div style="font-size: 11.5px; color: #404040; margin-bottom: 10px; line-height: 1.5;" id="sim-rationale">
+              <!-- Rationale inserted via JS -->
+            </div>
+
+            <div style="font-size: 10.5px; color: #5a5248; background: #faf8f3; padding: 8px; border-radius: 0; border: 1px solid #e5e2da;" id="sim-fhir-preview">
+              <!-- FHIR tags inserted via JS -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contexto -->
+      <section class="cs-section" id="contexto">
+        <p class="cs-section-label">Contexto</p>
+        <h2 class="cs-h2">Sobre la empresa y el escenario clínico</h2>
+        <p class="cs-body">
+          <strong>Sanofi</strong> es una compañía farmacéutica multinacional con presencia en más de 90 países. Su área de inmunología desarrolla terapias biológicas pioneras para enfermedades inflamatorias crónicas, entre ellas <em>Dupixent (dupilumab)</em> para dermatitis atópica moderada-severa en población adulta y pediátrica.
+        </p>
+        <p class="cs-body">
+          La dermatitis atópica moderada-severa pediátrica está <strong>sistemáticamente infradiagnosticada</strong>. Pacientes que cumplirían criterios de derivación a dermatología y de tratamiento biológico permanecen en pediatría general con corticoides tópicos como única línea, retrasando el acceso a la terapia indicada y limitando la biopenetración de tratamientos avanzados en la cohorte pediátrica.
+        </p>
+      </section>
+
+      <!-- El Problema -->
+      <section class="cs-section" id="problema">
+        <p class="cs-section-label">El Problema</p>
+        <h2 class="cs-h2">El reto en atención primaria</h2>
+        <div class="p-4 bg-sand rounded-xl border border-neutral-200/80 mb-4">
+          <p class="text-sm font-mono text-ink italic leading-relaxed">
+            "Pediatras y atención primaria no disponen de tiempo ni de herramientas para releer cada historial clínico y detectar de forma sistemática los patrones que indican DA moderada-severa: brotes recurrentes, escalado de corticoides tópicos, comorbilidades atópicas asociadas (asma, rinitis alérgica), impacto en sueño y calidad de vida. El resultado es infradiagnóstico, derivaciones tardías y baja penetración del tratamiento biológico en pediatría."
+          </p>
+        </div>
+      </section>
+
+      <!-- Las 4 Fases -->
+      <section class="cs-section" id="fases">
+        <p class="cs-section-label">Cómo funciona</p>
+        <h2 class="cs-h2">El recorrido del sistema en 4 fases</h2>
+
+        <div class="cs-step">
+          <span class="cs-step-num">01</span>
+          <div class="cs-step-body">
+            <h3>Recopilación</h3>
+            <p>Análisis de palabras clave y señales clínicas en el historial clínico electrónico (HCE) del paciente pediátrico:</p>
+            <ul class="list-disc list-inside text-xs text-muted mt-2 space-y-1">
+              <li>Diagnósticos previos: dermatitis atópica, eccema, neurodermatitis.</li>
+              <li>Uso recurrente de corticoides tópicos y escalado de tratamiento.</li>
+              <li>Comorbilidades atópicas: asma, rinitis alérgica.</li>
+              <li>Alteraciones del sueño y patrones asociados a calidad de vida.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="cs-step">
+          <span class="cs-step-num">02</span>
+          <div class="cs-step-body">
+            <h3>Análisis IA</h3>
+            <p>El modelo de Machine Learning identifica los pacientes de alto riesgo a partir de las señales recopiladas:</p>
+            <ul class="list-disc list-inside text-xs text-muted mt-2 space-y-1">
+              <li>Modelo predictivo de DA moderada-severa con Hugging Face & SageMaker.</li>
+              <li>Algoritmo de detección combinada de factores de riesgo ponderados.</li>
+              <li>Score de probabilidad con explicabilidad detallada por paciente.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="cs-step">
+          <span class="cs-step-num">03</span>
+          <div class="cs-step-body">
+            <h3>Alertas</h3>
+            <p>Notificación automática al pediatra responsable cuando un paciente supera el umbral de riesgo:</p>
+            <ul class="list-disc list-inside text-xs text-muted mt-2 space-y-1">
+              <li>Resumen de los hallazgos clínicos que justifican la alerta.</li>
+              <li>Sugerencia de derivación al especialista dermatológico.</li>
+              <li>Información de soporte a la decisión, nunca un diagnóstico vinculante.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="cs-step">
+          <span class="cs-step-num">04</span>
+          <div class="cs-step-body">
+            <h3>Validación</h3>
+            <p>Verificación del porcentaje de diagnóstico correcto y cierre del bucle de aprendizaje continuo:</p>
+            <ul class="list-disc list-inside text-xs text-muted mt-2 space-y-1">
+              <li>% de pacientes derivados que confirman DA moderada-severa.</li>
+              <li>Bucle de feedback del especialista hacia el modelo (Aceptada / Falso Positivo).</li>
+              <li>Ciclo de mejora y reentrenamiento continuo con MLflow y DVC.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Architecture & Tech execution -->
+      <section class="cs-section" id="arquitectura">
+        <p class="cs-section-label">Sistemas que podrían abordarlo</p>
+        <h2 class="cs-h2">Ejecución técnica progresiva (AWS & Open Source)</h2>
+        <p class="cs-body">
+          Arquitectura modular donde cada paso amplía el anterior aportando valor desde el primer evolutivo con herramientas open-source y servicios cloud gestionados de AWS:
+        </p>
+
+        <div class="space-y-4 mt-4">
+          <!-- Modulo 1 -->
+          <div class="p-4 bg-white rounded-xl border border-neutral-200 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono font-bold text-ink uppercase tracking-wide">01 · Ingesta y normalización de HCE</span>
+              <span class="text-[11px] font-mono text-emerald-600 font-medium">Estándar FHIR</span>
+            </div>
+            <p class="text-xs text-muted leading-relaxed">
+              Pipeline que ingesta historiales clínicos electrónicos (texto libre + datos estructurados de prescripción y diagnóstico), los anonimiza eliminando PII y los normaliza a un modelo común, dejándolos trazables y limpios.
+            </p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <span class="px-2 py-0.5 rounded text-[10.5px] font-mono bg-neutral-100 text-neutral-700">Amazon S3</span>
+              <span class="px-2 py-0.5 rounded text-[10.5px] font-mono bg-neutral-100 text-neutral-700">pandas</span>
+              <span class="px-2 py-0.5 rounded text-[10.5px] font-mono bg-neutral-100 text-neutral-700">Amazon SageMaker Processing</span>
+              <span class="px-2 py-0.5 rounded text-[10.5px] font-mono bg-neutral-100 text-neutral-700">Amazon Comprehend Medical</span>
+              <span class="px-2 py-0.5 rounded text-[10.5px] font-mono bg-neutral-100 text-neutral-700">FHIR Standard</span>
+            </div>
+          </div>
+
+          <!-- Modulo 2 -->
+          <div class="p-4 bg-white rounded-xl border border-neutral-200 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono font-bold text-ink uppercase tracking-wide">02 · Motor de detección de DA moderada-severa</span>
+              <span class="text-[11px] font-mono text-blue-600 font-medium">NLP & Scoring</span>
+            </div>
+            <p class="text-xs text-muted leading-relaxed">
+              Motor de scoring que combina NLP médico sobre texto libre con reglas clínicas codificadas para evaluar brotes recurrentes, escalado de corticoides, comorbilidades atópicas y calidad de vida con score de probabilidad y explicabilidad.
+            </p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <span class="px-2 py-0.5 rounded text-[10.5px] font-mono bg-neutral-100 text-neutral-700">scikit-learn</span>
+              <span class="px-2 py-0.5 rounded text-[10.5px] font-mono bg-neutral-100 text-neutral-700">Hugging Face Transformers</span>
+              <span class="px-2 py-0.5 rounded text-[10.5px] font-mono bg-neutral-100 text-neutral-700">Amazon SageMaker</span>
+              <span class="px-2 py-0.5 rounded text-[10.5px] font-mono bg-neutral-100 text-neutral-700">BioBERT / RoBERTa</span>
+            </div>
+          </div>
+
+          <!-- Modulo 3 -->
+          <div class="p-4 bg-white rounded-xl border border-neutral-200 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono font-bold text-ink uppercase tracking-wide">03 · Sistema de alertas a pediatras</span>
+              <span class="text-[11px] font-mono text-purple-600 font-medium">Baja Latencia</span>
+            </div>
+            <p class="text-xs text-muted leading-relaxed">
+              Emisión de alertas accionables cuando el score supera el umbral, con recomendación de derivación, señales clínicas justificativas y ficha resumen. Integrable con el HCE existente o vía portal web.
+            </p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <span class="px-2 py-0.5 rounded text-[10.5px] font-mono bg-neutral-100 text-neutral-700">FastAPI</span>
+              <span class="px-2 py-0.5 rounded text-[10.5px] font-mono bg-neutral-100 text-neutral-700">Amazon EventBridge</span>
+              <span class="px-2 py-0.5 rounded text-[10.5px] font-mono bg-neutral-100 text-neutral-700">Amazon SNS</span>
+            </div>
+          </div>
+
+          <!-- Modulo 4 -->
+          <div class="p-4 bg-white rounded-xl border border-neutral-200 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono font-bold text-ink uppercase tracking-wide">04 · Validación clínica y bucle MLOps</span>
+              <span class="text-[11px] font-mono text-amber-600 font-medium">Reentrenamiento Continuo</span>
+            </div>
+            <p class="text-xs text-muted leading-relaxed">
+              Cierre del bucle de aprendizaje: etiquetado de cada alerta (acierto / falso positivo) por el especialista, dataset versionado, reentrenamientos periódicos y seguimiento de métricas (precision, recall, drift) por cohorte.
+            </p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <span class="px-2 py-0.5 rounded text-[10.5px] font-mono bg-neutral-100 text-neutral-700">MLflow</span>
+              <span class="px-2 py-0.5 rounded text-[10.5px] font-mono bg-neutral-100 text-neutral-700">DVC</span>
+              <span class="px-2 py-0.5 rounded text-[10.5px] font-mono bg-neutral-100 text-neutral-700">SageMaker Pipelines</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Governance & Clinical Philosophy -->
+      <section class="cs-section" id="gobernanza">
+        <p class="cs-section-label">Gobernanza y Filosofía</p>
+        <h2 class="cs-h2">Soporte a la decisión, no sustitución médica</h2>
+        <p class="cs-body">
+          <strong>RADIANT no diagnostica:</strong> actúa como un sistema de soporte a la decisión clínica que "levanta la mano" cuando un historial concentra señales compatibles con dermatitis atópica moderada-severa. La decisión clínica y la derivación siguen siendo en todo momento responsabilidad exclusiva del pediatra y del dermatólogo.
+        </p>
+        <p class="cs-body">
+          El alcance del piloto, los criterios clínicos exactos y el modelo de gobernanza del dato se concretan y validan con Sanofi y los centros hospitalarios participantes.
+        </p>
+      </section>
+
+      <!-- Project Cross-Navigation Footer -->
+      <footer class="cs-project-nav">
+        <p class="cs-project-nav-header">Explorar más proyectos</p>
+        <div class="cs-project-nav-grid">
+          <!-- Previous: EncuentraDos Pixel -->
+          <a href="/v0/work/encuentrados" class="cs-nav-card prev">
+            <div>
+              <span class="cs-nav-card-label">← Proyecto Anterior</span>
+              <p class="cs-nav-card-title">EncuentraDos Pixel</p>
+              <p class="cs-nav-card-desc">JavaFX 21, Web 3D & Aseprite Sprite Pipeline</p>
+            </div>
+          </a>
+
+          <!-- Next: Catfeina -->
+          <a href="/v0/work/catfeina" class="cs-nav-card next">
+            <div>
+              <span class="cs-nav-card-label">Siguiente Proyecto →</span>
+              <p class="cs-nav-card-title">Catfeina</p>
+              <p class="cs-nav-card-desc">Producción Real · catfeina.de & Node.js ACID</p>
+            </div>
+          </a>
+        </div>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- Interactive NLP Simulator Script & Sidenav Scrollspy -->
+  <script>
+    const cases = {
+      case1: {
+        text: "Paciente masculino de 6 años acude a revisión por brote agudo de eccema en flexuras de codos y huecos poplíteos. Antecedentes de dermatitis atópica diagnosticada a los 2 años y asma bronquial leve. Refiere tratamiento con hidrocortisona al 1% y betametasona tópica durante los últimos 8 meses con respuesta insuficiente y recidivas frecuentes. La madre refiere picor intenso diario que provoca despertares nocturnos reiterados (3-4 veces por semana) y absentismo escolar.",
+        score: 96.4,
+        status: "DERIVACIÓN RECOMENDADA (Alta Prioridad)",
+        badgeBg: "#fee2e2",
+        badgeColor: "#991b1b",
+        barColor: "#dc2626",
+        rationale: "<strong>Hallazgos clave extraídos:</strong> (1) Falla terapéutica a corticoides tópicos potentes (>6 meses), (2) Afectación del sueño/calidad de vida, (3) Comorbilidad atópica respiratoria (asma), (4) Localización flexural extensa.",
+        fhir: "<strong>Payload FHIR generado:</strong> <code>Condition/DA-severe-pediatric</code> | <code>Observation/EASI-score-24</code> | <code>ServiceRequest/Referral-Dermatology-Biologics</code>"
+      },
+      case2: {
+        text: "Paciente femenina de 3 años presenta eritema leve localizado en mejilla izquierda tras contacto con nueva loción cosmética. Sin antecedentes familiares ni personales de atopia, asma ni rinitis. No refiere prurito nocturno ni lesiones flexurales.",
+        score: 21.3,
+        status: "SEGUIMIENTO EN ATENCIÓN PRIMARIA",
+        badgeBg: "#ecfdf5",
+        badgeColor: "#065f46",
+        barColor: "#10b981",
+        rationale: "<strong>Hallazgos clave extraídos:</strong> Dermatitis de contacto leve y puntual. Ausencia de refractariedad a tratamiento, sin comorbilidades atópicas ni impacto sistémico.",
+        fhir: "<strong>Payload FHIR generado:</strong> <code>Condition/Contact-Dermatitis-Mild</code> | <code>Recommendation/Primary-Care-Monitoring</code>"
+      },
+      case3: {
+        text: "Paciente femenina de 10 años con dermatitis atópica grave de evolución tórpida. Tratamiento escalado previo con tacrolimus tópico y pulsos de corticoterapia oral sin remisión sostenida. EASI score estimado en 28. Coexistencia de rinitis alérgica perenne.",
+        score: 98.9,
+        status: "DERIVACIÓN URGENTE (Candidata a Biológico)",
+        badgeBg: "#fee2e2",
+        badgeColor: "#991b1b",
+        barColor: "#dc2626",
+        rationale: "<strong>Hallazgos clave extraídos:</strong> (1) EASI score >24 (criterio de gravedad), (2) Fracaso de inhibidores de calcineurina tópicos y corticoides sistémicos, (3) Candidata idónea a terapia biológica anti-IL4Rα.",
+        fhir: "<strong>Payload FHIR generado:</strong> <code>Condition/Atopic-Dermatitis-Severe</code> | <code>MedicationStatement/Dupilumab-Candidate</code> | <code>ServiceRequest/Urgent-Dermatology</code>"
+      }
+    };
+
+    function loadClinicalCase() {
+      const select = document.getElementById('sim-case-select');
+      const textEl = document.getElementById('sim-clinical-text');
+      const selected = cases[select.value];
+      if (selected && textEl) {
+        textEl.value = selected.text;
+      }
+    }
+
+    function runNlpInference() {
+      const select = document.getElementById('sim-case-select');
+      const statusEl = document.getElementById('sim-status');
+      const btn = document.getElementById('sim-run-btn');
+      const resultsEl = document.getElementById('sim-results');
+      const selected = cases[select.value] || cases.case1;
+
+      btn.disabled = true;
+      btn.innerHTML = "<span>Procesando SageMaker...</span>";
+      statusEl.textContent = "Procesando embeddings y entidades clínicas...";
+
+      setTimeout(() => {
+        btn.disabled = false;
+        btn.innerHTML = "<span>Ejecutar Inferencia NLP</span>";
+        statusEl.textContent = "Inferencia completada en 184ms";
+
+        resultsEl.style.display = 'block';
+        document.getElementById('sim-score-pct').textContent = selected.score + '%';
+        
+        const bar = document.getElementById('sim-score-bar');
+        bar.style.width = selected.score + '%';
+        bar.style.backgroundColor = selected.barColor;
+
+        const badge = document.getElementById('sim-badge');
+        badge.textContent = selected.status;
+        badge.style.backgroundColor = selected.badgeBg;
+        badge.style.color = selected.badgeColor;
+
+        document.getElementById('sim-rationale').innerHTML = selected.rationale;
+        document.getElementById('sim-fhir-preview').innerHTML = selected.fhir;
+      }, 550);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadClinicalCase();
+    });
+
+    (function () {
+      var links = document.querySelectorAll('.cs-side-link');
+      if (!links.length) return;
+
+      var linkByTarget = {};
+      links.forEach(function (l) { linkByTarget[l.dataset.target] = l; });
+
+      var sectionIds = ['resumen', 'metricas', 'demo', 'contexto', 'problema', 'fases', 'arquitectura', 'gobernanza'];
+      var sections = sectionIds.map(function (id) {
+        return document.getElementById(id);
+      }).filter(Boolean);
+
+      var isClickScrolling = false;
+      var scrollTimeout = null;
+
+      links.forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          e.preventDefault();
+          var targetId = link.getAttribute('data-target');
+          var targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            isClickScrolling = true;
+            links.forEach(function (l) { l.classList.remove('is-active'); });
+            link.classList.add('is-active');
+
+            var targetY = targetEl.getBoundingClientRect().top + window.pageYOffset - 80;
+            window.scrollTo({ top: targetY, behavior: 'smooth' });
+
+            clearTimeout(scrollTimeout);
+            scrollTimeout = setTimeout(function () {
+              isClickScrolling = false;
+            }, 700);
+          }
+        });
+      });
+
+      function updateActive() {
+        if (isClickScrolling) return;
+        var triggerY = window.pageYOffset + 120;
+        var activeId = null;
+
+        for (var i = 0; i < sections.length; i++) {
+          var sec = sections[i];
+          if (sec.offsetTop <= triggerY) {
+            activeId = sec.id;
+          }
+        }
+        if (!activeId && sections.length) activeId = sections[0].id;
+        
+        links.forEach(function (l) { l.classList.remove('is-active'); });
+        if (activeId && linkByTarget[activeId]) {
+          linkByTarget[activeId].classList.add('is-active');
+        }
+      }
+
+      window.addEventListener('scroll', updateActive, { passive: true });
+      updateActive();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,781 @@
+/* ==========================================================================
+   REPRODUCTOR DE WINDOWS MEDIA 9 SERIES (WMP 9 / 10) — AUTÉNTICA RÉPLICA XP
+   100% Original Vector & CSS Implementation (Zero Copyright Invalidation)
+   Author: Ana Isabel Navarro Jiménez
+   ========================================================================== */
+
+/* Variables cromáticas WMP 9 */
+:root {
+  --wmp-body-dark: #1e2836;
+  --wmp-body-grad: linear-gradient(180deg, #2b3b4f 0%, #1c2736 40%, #151e2a 100%);
+  --wmp-metal-top: #3e526d;
+  --wmp-metal-bot: #1b2635;
+  --wmp-accent-blue: #0078d7;
+  --wmp-accent-cyan: #00d2ff;
+  --wmp-accent-green: #7fd14a;
+  --wmp-screen-bg: #000000;
+  --wmp-screen-bezel: #0a111a;
+  --wmp-text-main: #e2ebf5;
+  --wmp-text-sub: #8ca3be;
+  --wmp-dock-grad: linear-gradient(180deg, #3a4c64 0%, #253344 48%, #192330 50%, #202d3d 100%);
+}
+
+/* Ventana del reproductor WMP */
+#win-ares.win-ares {
+  position: absolute;
+  top: 60px;
+  left: calc(50% - 370px);
+  width: 740px;
+  max-width: 96vw;
+  height: 520px;
+  max-height: calc(100vh - 45px);
+  display: none;
+  flex-direction: column;
+  background: var(--wmp-body-grad);
+  border: 1px solid #141c26;
+  border-radius: 6px 6px 4px 4px;
+  box-shadow: 0 8px 26px rgba(0, 10, 30, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  font-family: 'Tahoma', 'Segoe UI', Arial, sans-serif;
+  color: var(--wmp-text-main);
+  user-select: none;
+  overflow: hidden;
+  z-index: 25;
+  box-sizing: border-box;
+}
+
+#win-ares.maximized {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: calc(100vh - 30px) !important;
+  max-height: calc(100vh - 30px) !important;
+  border-radius: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Barra de título WMP Luna */
+#win-ares .titlebar {
+  height: 28px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 6px 0 8px;
+  background: linear-gradient(180deg, #0058ee 0%, #3593ff 4%, #288eff 6%, #127dff 8%, #036ffc 10%, #0262ee 14%, #0057e5 20%, #0054e3 90%, #0036a7 100%);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: move;
+  border-top-left-radius: 5px;
+  border-top-right-radius: 5px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  flex-shrink: 0;
+}
+
+#win-ares.inactive-window .titlebar {
+  background: linear-gradient(180deg, #7697ca 0%, #a2bfe9 4%, #93b5e4 6%, #7fa5dc 8%, #729ad7 10%, #688fd0 14%, #5b83c5 20%, #688bc8 90%, #597ab4 100%);
+  color: #dbe7f7;
+}
+
+#win-ares .titlebar .wmp-logo-ico {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+#win-ares .titlebar .wmp-logo-ico svg {
+  width: 17px;
+  height: 17px;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,0.5));
+}
+
+#win-ares .titlebar .title {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.85);
+  letter-spacing: 0.2px;
+}
+
+/* Barra de menús WMP */
+#win-ares .wmp9-menubar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 1px 6px;
+  background: linear-gradient(180deg, #2f3e52 0%, #202b3a 100%);
+  border-bottom: 1px solid #131a24;
+  font-size: 11px;
+  color: #c9d8e8;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 40;
+}
+
+#win-ares .wmp9-menu {
+  position: relative;
+}
+
+#win-ares .wmp9-mlabel {
+  padding: 2px 7px;
+  cursor: pointer;
+  display: block;
+  border-radius: 2px;
+  transition: all 0.1s ease;
+}
+
+#win-ares .wmp9-mlabel:hover,
+#win-ares .wmp9-menu.open .wmp9-mlabel {
+  background: #316ac5;
+  color: #ffffff;
+}
+
+#win-ares .wmp9-drop {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 190px;
+  background: #ffffff;
+  border: 1px solid #667788;
+  box-shadow: 2px 3px 8px rgba(0,0,0,0.45);
+  z-index: 100;
+  padding: 2px;
+  color: #000000;
+  border-radius: 0 0 3px 3px;
+}
+
+#win-ares .wmp9-menu.open .wmp9-drop {
+  display: block;
+}
+
+#win-ares .wmp9-item {
+  padding: 4px 14px;
+  cursor: pointer;
+  white-space: nowrap;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+#win-ares .wmp9-item:hover {
+  background: #316ac5;
+  color: #ffffff;
+}
+
+#win-ares .wmp9-sep {
+  height: 0;
+  margin: 3px 1px;
+  border-top: 1px solid #d5d9de;
+}
+
+/* Contenedor principal WMP (3 Paneles: Barra de tareas izquierda + Pantalla central + Lista derecha) */
+#win-ares .wmp9-main {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  background: #141c26;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ============ 1. BARRA DE TAREAS VERTICAL IZQUIERDA (WMP 9 SIGNATURE TASK PANE) ============ */
+#win-ares .wmp9-taskpane {
+  width: 120px;
+  background: linear-gradient(90deg, #1d2837 0%, #253346 92%, #141c26 100%);
+  border-right: 1px solid #101620;
+  display: flex;
+  flex-direction: column;
+  padding: 6px 0;
+  gap: 2px;
+  flex-shrink: 0;
+  z-index: 5;
+}
+
+#win-ares .wmp-tab-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  font-size: 10.5px;
+  font-weight: 500;
+  color: #9ab4ce;
+  cursor: pointer;
+  border-radius: 4px 0 0 4px;
+  margin-left: 4px;
+  transition: all 0.12s ease;
+  position: relative;
+}
+
+#win-ares .wmp-tab-item svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+
+#win-ares .wmp-tab-item:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Pestaña activa con curvatura y brillo cian */
+#win-ares .wmp-tab-item.active {
+  background: linear-gradient(90deg, #005ec4 0%, #157bf0 60%, #0099ff 100%);
+  color: #ffffff;
+  font-weight: 700;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 2px 0 6px rgba(0, 150, 255, 0.35);
+  border-radius: 5px 0 0 5px;
+}
+
+#win-ares .wmp-tab-item.active svg {
+  opacity: 1;
+  filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.6));
+}
+
+#win-ares .wmp-tab-item.active::after {
+  content: "";
+  position: absolute;
+  right: -1px;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: #66ccff;
+  box-shadow: 0 0 5px #00ccff;
+}
+
+/* ============ 2. PANTALLA CENTRAL (VISUALIZACIÓN + METADATOS) ============ */
+#win-ares .wmp9-center {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: #090e15;
+  padding: 6px 8px;
+  box-sizing: border-box;
+}
+
+/* Bisel de la pantalla hundida WMP */
+#win-ares .wmp-screen-bezel {
+  flex: 1;
+  background: #000000;
+  border: 1px solid #1c2736;
+  border-radius: 4px;
+  box-shadow: inset 0 2px 6px rgba(0,0,0,0.9), 0 1px 0 rgba(255,255,255,0.08);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Cabecera de metadatos superior (dentro de la pantalla) */
+#win-ares .wmp-screen-meta {
+  height: 44px;
+  background: linear-gradient(180deg, rgba(30, 45, 65, 0.95) 0%, rgba(10, 15, 25, 0.85) 100%);
+  border-bottom: 1px solid rgba(0, 150, 255, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+#win-ares .wmp-meta-left {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+#win-ares .wmp-track-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: 0.3px;
+  text-shadow: 0 0 8px rgba(0, 180, 255, 0.5);
+}
+
+#win-ares .wmp-artist-name {
+  font-size: 11px;
+  color: #79a6d2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#win-ares .wmp-meta-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+#win-ares .wmp-status-pill {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 10px;
+  background: rgba(34, 197, 94, 0.15);
+  border: 1px solid rgba(34, 197, 94, 0.4);
+  color: #4ade80;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+#win-ares .wmp-status-pill.paused {
+  background: rgba(234, 179, 8, 0.15);
+  border-color: rgba(234, 179, 8, 0.4);
+  color: #facc15;
+}
+
+#win-ares .wmp-status-pill.stopped {
+  background: rgba(148, 163, 184, 0.15);
+  border-color: rgba(148, 163, 184, 0.4);
+  color: #94a3b8;
+}
+
+#win-ares .wmp-bitrate-badge {
+  font-size: 10px;
+  color: #6482a4;
+}
+
+/* Área del canvas de visualizaciones WMP */
+#win-ares .wmp-viz {
+  flex: 1;
+  min-height: 0;
+  background: #000000;
+  position: relative;
+  overflow: hidden;
+}
+
+#win-ares .wmp-viz canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Barra inferior del selector de visualizaciones (estilo WMP 9) */
+#win-ares .wmp-viz-toolbar {
+  height: 26px;
+  background: linear-gradient(180deg, #182230 0%, #0d141e 100%);
+  border-top: 1px solid #1f2c3d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-shrink: 0;
+  padding: 0 8px;
+}
+
+#win-ares .wmp-viz-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  color: #7ba3cb;
+  font-size: 12px;
+  cursor: pointer;
+  padding: 1px 6px;
+  border-radius: 3px;
+  transition: all 0.1s ease;
+}
+
+#win-ares .wmp-viz-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  border-color: #3b5a80;
+}
+
+#win-ares .wmp-viz-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: #93bedf;
+  cursor: pointer;
+  letter-spacing: 0.2px;
+  user-select: none;
+}
+#win-ares .wmp-viz-title:hover {
+  color: #66ccff;
+}
+
+/* ============ 3. PANEL DERECHO DE LISTA DE REPRODUCCIÓN (PLAYLIST) ============ */
+#win-ares .wmp9-right {
+  width: 210px;
+  background: #192330;
+  border-left: 1px solid #101620;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+#win-ares .wmp9-plhead {
+  padding: 8px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #b0cbe8;
+  background: linear-gradient(180deg, #243244 0%, #1a2533 100%);
+  border-bottom: 1px solid #0f1722;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+#win-ares .wmp9-plcount {
+  font-size: 10px;
+  font-weight: normal;
+  color: #6885a5;
+}
+
+#win-ares .wmp-list {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0;
+  background: #131b26;
+}
+
+#win-ares .wmp-list .wmp-head {
+  display: grid;
+  grid-template-columns: 24px 1fr 42px;
+  align-items: center;
+  padding: 4px 6px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #6885a5;
+  background: #17212e;
+  border-bottom: 1px solid #0d131c;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+#win-ares .wmp-list .wmp-item {
+  display: grid;
+  grid-template-columns: 24px 1fr 42px;
+  align-items: center;
+  padding: 5px 6px;
+  font-size: 11px;
+  color: #b8ccdf;
+  border-bottom: 1px solid #101720;
+  cursor: pointer;
+  transition: background 0.1s ease;
+}
+
+#win-ares .wmp-list .wmp-item:hover {
+  background: #1c2736;
+  color: #ffffff;
+}
+
+#win-ares .wmp-list .wmp-item.playing {
+  background: linear-gradient(90deg, #0054e3 0%, #1a6ff5 100%);
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+#win-ares .wmp-list .wmp-item .wmp-num {
+  text-align: center;
+  color: #557599;
+  font-size: 10px;
+}
+
+#win-ares .wmp-list .wmp-item.playing .wmp-num {
+  color: #ffffff;
+}
+
+#win-ares .wmp-list .wmp-item .wmp-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-right: 4px;
+}
+
+#win-ares .wmp-list .wmp-item .wmp-dur-col {
+  font-size: 10px;
+  color: #6885a5;
+  text-align: right;
+  padding-right: 4px;
+}
+#win-ares .wmp-list .wmp-item.playing .wmp-dur-col {
+  color: #dbeafe;
+}
+
+/* ============ 4. DOCK DE CONTROL INFERIOR (CÁPSULA METÁLICA WMP 9) ============ */
+#win-ares .wmp-dock {
+  height: 56px;
+  background: var(--wmp-dock-grad);
+  border-top: 1px solid #364860;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 -2px 8px rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  gap: 12px;
+  flex-shrink: 0;
+  z-index: 10;
+  position: relative;
+}
+
+/* Sección izquierda: Botones circulares de transporte */
+#win-ares .wmp-transport {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+/* Botones circulares biselados clásicos WMP 9 */
+#win-ares .wmp-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #586e88 0%, #293849 70%, #151e28 100%);
+  border: 1px solid #0d151e;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 2px 3px rgba(0, 0, 0, 0.6);
+  color: #ffffff;
+  font-size: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  padding: 0;
+  transition: all 0.1s ease;
+  position: relative;
+}
+
+#win-ares .wmp-btn svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+  filter: drop-shadow(0 1px 1px rgba(0,0,0,0.6));
+}
+
+#win-ares .wmp-btn:hover {
+  background: radial-gradient(circle at 35% 30%, #6d86a5 0%, #35495e 70%, #1c2836 100%);
+  box-shadow: inset 0 1px 0 #ffffff, 0 2px 4px rgba(0, 0, 0, 0.7);
+  transform: translateY(-0.5px);
+}
+
+#win-ares .wmp-btn:active {
+  background: radial-gradient(circle at 35% 30%, #1b2633 0%, #151d27 100%);
+  box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.8);
+  transform: translateY(1px);
+}
+
+/* Botón central Play/Pause: Grande, cromado y con brillo verde */
+#win-ares .wmp-btn-play {
+  width: 38px;
+  height: 38px;
+  background: radial-gradient(circle at 35% 30%, #7695ba 0%, #304a69 50%, #162434 100%);
+  border: 2px solid #081018;
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.65), 0 2px 5px rgba(0, 0, 0, 0.75);
+}
+
+#win-ares .wmp-btn-play svg {
+  width: 15px;
+  height: 15px;
+  fill: #60d62b;
+  filter: drop-shadow(0 0 4px rgba(96, 214, 43, 0.7));
+}
+
+#win-ares .wmp-btn-play:hover {
+  background: radial-gradient(circle at 35% 30%, #8fb3db 0%, #3b5c82 50%, #1b2d41 100%);
+  box-shadow: inset 0 2px 0 #ffffff, 0 3px 6px rgba(0, 0, 0, 0.85);
+}
+
+/* Botones toggle de reproducción aleatoria y repetir con LED */
+#win-ares .wmp-toggle-btn {
+  width: 22px;
+  height: 22px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #364961 0%, #202d3c 100%);
+  border: 1px solid #131c26;
+  color: #8da6c3;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+}
+
+#win-ares .wmp-toggle-btn:hover {
+  background: #3f5572;
+  color: #ffffff;
+}
+
+#win-ares .wmp-toggle-btn.active {
+  background: #172331;
+  color: #ffffff;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.6);
+}
+
+#win-ares .wmp-toggle-btn.active::after {
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 4px #22c55e;
+}
+
+/* Sección central: Barra de progreso + Tiempos */
+#win-ares .wmp-timeline {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 320px;
+}
+
+#win-ares .wmp-time,
+#win-ares .wmp-dur {
+  font-size: 11px;
+  font-family: 'DM Mono', monospace, Tahoma, sans-serif;
+  color: #7ea3c8;
+  width: 34px;
+  text-align: center;
+  letter-spacing: 0.5px;
+}
+
+#win-ares .wmp-seek-track {
+  flex: 1;
+  height: 8px;
+  background: #090e15;
+  border: 1px solid #334458;
+  border-radius: 4px;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.8);
+  cursor: pointer;
+  position: relative;
+  overflow: visible;
+}
+
+#win-ares .wmp-seek-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(180deg, #5fe42b 0%, #3da314 60%, #206d04 100%);
+  border-radius: 3px 0 0 3px;
+  box-shadow: 0 0 5px rgba(95, 228, 43, 0.6);
+  pointer-events: none;
+}
+
+/* Corredera de arrastre plateada (Scrubber Thumb) */
+#win-ares .wmp-seek-thumb {
+  position: absolute;
+  top: -3px;
+  left: 0%;
+  width: 9px;
+  height: 14px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #ffffff 0%, #c4d0df 50%, #8799af 100%);
+  border: 1px solid #1e2834;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+/* Sección derecha: Control de volumen en escalera (Ladder) + Silencio */
+#win-ares .wmp-volume-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+#win-ares .wmp-mute-btn {
+  background: transparent;
+  border: none;
+  color: #8da6c3;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px;
+  border-radius: 3px;
+}
+#win-ares .wmp-mute-btn svg {
+  width: 15px;
+  height: 15px;
+  fill: currentColor;
+}
+#win-ares .wmp-mute-btn:hover {
+  color: #ffffff;
+}
+
+/* Escalera de volumen verde WMP (8-10 segmentos de altura creciente) */
+#win-ares .wmp-ladder-vol {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 16px;
+  width: 58px;
+  cursor: pointer;
+  padding: 1px 2px;
+}
+
+#win-ares .wmp-vol-step {
+  flex: 1;
+  background: #253344;
+  border-radius: 1px;
+  transition: background 0.08s ease;
+  pointer-events: none;
+}
+
+#win-ares .wmp-vol-step.active {
+  background: linear-gradient(180deg, #69ea2c 0%, #40ad15 100%);
+  box-shadow: 0 0 3px rgba(105, 234, 44, 0.4);
+}
+
+/* ============ RESPONSIVE (Móviles) ============ */
+@media (max-width: 768px) {
+  #win-ares.win-ares {
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: calc(100vh - 30px) !important;
+  }
+  #win-ares .wmp9-main {
+    flex-direction: column;
+  }
+  #win-ares .wmp9-taskpane {
+    flex-direction: row;
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid #101620;
+    overflow-x: auto;
+    padding: 3px;
+  }
+  #win-ares .wmp-tab-item {
+    border-radius: 4px;
+  }
+  #win-ares .wmp9-right {
+    width: 100%;
+    border-left: none;
+    border-top: 1px solid #101620;
+    max-height: 140px;
+  }
+  #win-ares .wmp-dock {
+    padding: 0 8px;
+    gap: 6px;
+  }
+  #win-ares .wmp-timeline {
+    max-width: 180px;
+  }
+}

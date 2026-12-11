@@ -1,0 +1,1774 @@
+/* ==========================================================================
+   WINDOWS LIVE MESSENGER 2007 (WLM 8.1 / 8.5) — HIGH-FIDELITY REPLICA
+   100% Original Vector & CSS Implementation (Zero Copyright Invalidation)
+   Author: Ana Isabel Navarro Jiménez
+   ========================================================================== */
+
+/* Variables cromáticas Messenger 2007 */
+:root {
+  --wlm-blue-base: #3b6ea5;
+  --wlm-blue-border: #7f9db9;
+  --wlm-glass-top: #f2f7fc;
+  --wlm-glass-mid: #dbe8f7;
+  --wlm-glass-bot: #bcd5ef;
+  --wlm-title-active: linear-gradient(180deg, #0058ee 0%, #3593ff 4%, #288eff 6%, #127dff 8%, #036ffc 10%, #0262ee 14%, #0057e5 20%, #0054e3 90%, #0036a7 100%);
+  --wlm-title-inactive: linear-gradient(180deg, #7697ca 0%, #a2bfe9 4%, #93b5e4 6%, #7fa5dc 8%, #729ad7 10%, #688fd0 14%, #5b83c5 20%, #688bc8 90%, #597ab4 100%);
+  --wlm-send-grad: linear-gradient(180deg, #ffffff 0%, #ece9d8 45%, #d4cfbe 50%, #eae7dc 100%);
+  --wlm-send-hover: linear-gradient(180deg, #ffffff 0%, #ffe8be 45%, #fed276 50%, #ffdf97 100%);
+  --wlm-send-active: linear-gradient(180deg, #e0a544 0%, #fca727 45%, #df8b13 50%, #ffc86d 100%);
+}
+
+/* ============ VENTANA CHAT MESSENGER 2007 ============ */
+.msn-chat {
+  position: absolute;
+  top: 40px;
+  left: calc(50% - 340px);
+  width: 680px;
+  max-width: 95vw;
+  height: 570px;
+  max-height: calc(100vh - 45px);
+  background: var(--chat-theme-bg, linear-gradient(180deg, #eaf2fb 0%, #d2e4f7 40%, #b8d4f2 100%));
+  border: 1px solid var(--chat-theme-border, #487cb8);
+  border-radius: 6px 6px 0 0;
+  box-shadow: 0 4px 16px rgba(0, 20, 50, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.4) inset;
+  display: none;
+  flex-direction: column;
+  z-index: 30;
+  box-sizing: border-box;
+  font-family: 'Tahoma', 'Segoe UI', Arial, sans-serif;
+  user-select: none;
+  overflow: visible;
+  transform-origin: center center;
+}
+
+/* Estado cuando está maximizada */
+.msn-chat.maximized {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: calc(100vh - 30px) !important;
+  max-height: calc(100vh - 30px) !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Animación de apertura suave (sin saltos ni encogimientos bruscos) */
+.msn-chat.xp-opening {
+  animation: msnWindowOpen 0.16s cubic-bezier(0.1, 0.9, 0.2, 1) !important;
+}
+@keyframes msnWindowOpen {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.msn-chat.xp-closing {
+  animation: msnWindowClose 0.14s ease-in forwards !important;
+}
+@keyframes msnWindowClose {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.96) translateY(6px);
+  }
+}
+
+.msn-chat.xp-minimizing {
+  animation: msnWindowMinimize 0.18s cubic-bezier(0.4, 0, 1, 1) forwards !important;
+}
+@keyframes msnWindowMinimize {
+  from {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.2) translateY(50vh);
+  }
+}
+
+/* ============ BARRA DE TÍTULO XP LUNA PARA MESSENGER ============ */
+.msn-chat .chat-title {
+  height: 28px !important;
+  min-height: 28px !important;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 4px 0 7px;
+  background: var(--chat-theme-title, var(--wlm-title-active)) !important;
+  color: #ffffff !important;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: move;
+  user-select: none;
+  border-top-left-radius: 5px;
+  border-top-right-radius: 5px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  flex-shrink: 0;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 10;
+}
+
+.msn-chat.inactive-window .chat-title {
+  background: var(--wlm-title-inactive) !important;
+  color: #dbe7f7 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.msn-chat .chat-title .tb-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+.msn-chat .chat-title .tb-ico svg {
+  width: 16px;
+  height: 16px;
+  filter: drop-shadow(0 1px 1px rgba(0,0,0,0.35));
+}
+
+.msn-chat .chat-title .title-text {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 1px 1px 1px rgba(0, 20, 60, 0.85);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 0.2px;
+}
+
+.msn-chat .chat-title .btn {
+  width: 21px;
+  height: 21px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Tahoma, sans-serif;
+  font-size: 11px;
+  font-weight: bold;
+  background: linear-gradient(180deg, #3886f7 0%, #1f6ce6 45%, #0e56cc 50%, #125ed6 100%) !important;
+  border: 1px solid #ffffff !important;
+  border-radius: 3px;
+  box-shadow: inset 1px 1px 0 rgba(255,255,255,0.75), inset -1px -1px 0 rgba(0,0,0,0.3), 1px 1px 1px rgba(0,0,0,0.25);
+  color: #ffffff !important;
+  cursor: pointer;
+  margin-left: 2px;
+  flex-shrink: 0;
+  padding: 0;
+  position: relative;
+  z-index: 25;
+}
+.msn-chat .chat-title .btn svg {
+  display: block;
+  pointer-events: none;
+}
+.msn-chat .chat-title .btn:hover {
+  background: linear-gradient(180deg, #5b9bf8 0%, #307bee 45%, #1860d5 50%, #256be0 100%) !important;
+  box-shadow: inset 1px 1px 0 #ffffff, inset -1px -1px 0 rgba(0,0,0,0.25);
+}
+.msn-chat .chat-title .btn:active {
+  background: linear-gradient(180deg, #0947b8 0%, #0d52ce 50%, #1e6de7 100%) !important;
+  box-shadow: inset 1px 1px 2px rgba(0,0,0,0.6);
+}
+
+.msn-chat .chat-title .btn.close {
+  background: linear-gradient(180deg, #e46850 0%, #d84528 45%, #c0280c 50%, #b82307 100%) !important;
+  border-color: #ffffff !important;
+  margin-left: 3px;
+}
+.msn-chat .chat-title .btn.close:hover {
+  background: linear-gradient(180deg, #f07d67 0%, #e8583c 45%, #cf3518 50%, #c42d10 100%) !important;
+}
+.msn-chat .chat-title .btn.close:active {
+  background: linear-gradient(180deg, #991c06 0%, #b82509 50%, #d84528 100%) !important;
+  box-shadow: inset 1px 1px 2px rgba(0,0,0,0.6);
+}
+
+/* ============ BARRA DE MENÚS SUPERIOR ============ */
+.msn-chat .chat-menubar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 1px 4px;
+  background: #ece9d8;
+  border-bottom: 1px solid #d0ccbf;
+  font-size: 11px;
+  color: #000000;
+  flex-shrink: 0;
+  z-index: 18;
+}
+.msn-chat .chat-menubar .cmenu {
+  padding: 3px 6px;
+  cursor: pointer;
+  position: relative;
+  border: 1px solid transparent;
+  border-radius: 2px;
+}
+.msn-chat .chat-menubar .cmenu:hover,
+.msn-chat .chat-menubar .cmenu.open {
+  background: #316ac5;
+  color: #ffffff;
+  border-color: #316ac5;
+}
+.msn-chat .chat-menubar .submenu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 170px;
+  background: #ffffff;
+  border: 1px solid #716f64;
+  box-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+  z-index: 60;
+  display: none;
+  padding: 2px;
+  color: #000000;
+  border-radius: 0 0 3px 3px;
+}
+.msn-chat .chat-menubar .cmenu.open .submenu {
+  display: block;
+}
+.msn-chat .chat-menubar .submenu .sm-item {
+  padding: 4px 12px;
+  font-size: 11px;
+  cursor: pointer;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.msn-chat .chat-menubar .submenu .sm-item:hover {
+  background: #316ac5;
+  color: #ffffff;
+}
+.msn-chat .chat-menubar .submenu .sm-sep {
+  border-top: 1px solid #e0dfd8;
+  margin: 3px 2px;
+}
+
+/* ============ CABECERA VIDRIADA DE CONTACTO (ESTILO WLM 2007) ============ */
+.msn-chat .chat-contact-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  background: linear-gradient(180deg, #ffffff 0%, #eef5fc 45%, #dbe9f8 95%, #c5daf2 100%);
+  border-bottom: 1px solid #9bbadc;
+  box-shadow: 0 1px 3px rgba(0, 40, 100, 0.08);
+  flex-shrink: 0;
+}
+
+.msn-chat .c-info-block {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  flex: 1;
+}
+
+/* Mini orbe de estado con avatar */
+.msn-chat .c-mini-avatar {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 5px;
+  background: #ffffff;
+  border: 1px solid #7ea8cf;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.15), inset 0 0 0 1px #ffffff;
+  overflow: hidden;
+}
+.msn-chat .c-mini-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Orbe verde "En línea" clásico de MSN */
+.msn-chat .c-status-orb {
+  position: absolute;
+  bottom: -1px;
+  right: -1px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #9eed47, #3da010 70%, #1e5904);
+  border: 1.5px solid #ffffff;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.3);
+}
+
+.msn-chat .c-text-block {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.msn-chat .c-nick-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.msn-chat .c-nick {
+  font-size: 13px;
+  font-weight: 700;
+  color: #0c3b7a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.25;
+}
+
+.msn-chat .c-status-label {
+  font-size: 11px;
+  font-weight: normal;
+  color: #277916;
+}
+
+.msn-chat .c-submessage {
+  font-size: 11px;
+  color: #4a5d73;
+  font-style: italic;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  line-height: 1.3;
+}
+.msn-chat .c-submessage .c-music-note {
+  display: inline-block;
+  color: #0066cc;
+  font-style: normal;
+  font-weight: bold;
+}
+
+/* Botones de acción rápida en la cabecera */
+.msn-chat .c-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.msn-chat .c-action-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  font-size: 11px;
+  font-family: Tahoma, sans-serif;
+  color: #1a3c6b;
+  background: linear-gradient(180deg, #ffffff 0%, #f1f6fc 45%, #d5e5f7 50%, #e2effa 100%);
+  border: 1px solid #7b9ebd;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.8), 0 1px 1px rgba(0,0,0,0.08);
+  transition: all 0.1s ease;
+}
+.msn-chat .c-action-pill svg {
+  width: 12px;
+  height: 12px;
+  color: #2c68a6;
+  flex-shrink: 0;
+}
+.msn-chat .c-action-pill:hover {
+  background: linear-gradient(180deg, #ffffff 0%, #e5f2ff 45%, #c5e0fc 50%, #d8ecfe 100%);
+  border-color: #3b76ab;
+  color: #0c3366;
+}
+.msn-chat .c-action-pill:active {
+  background: linear-gradient(180deg, #b9d7f5 0%, #d0e4f9 100%);
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.25);
+  transform: translateY(1px);
+}
+
+/* ============ CUERPO PRINCIPAL (2 COLUMNAS) ============ */
+.msn-chat .chat-main {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  background: linear-gradient(180deg, #e6f0fa 0%, #cce0f5 100%);
+  gap: 0;
+  box-sizing: border-box;
+}
+
+/* Columna izquierda: historial + barra de formato + entrada */
+.msn-chat .chat-left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  padding: 6px 6px 6px 8px;
+  box-sizing: border-box;
+}
+
+/* Historial de mensajes */
+.msn-chat .chat-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 10px;
+  min-height: 0;
+  background: #ffffff;
+  font-size: 12px;
+  line-height: 1.45;
+  border: 1px solid #7f9db9;
+  border-radius: 2px;
+  box-shadow: inset 1px 1px 2px rgba(0, 0, 0, 0.15);
+  font-family: 'Tahoma', Arial, sans-serif;
+  box-sizing: border-box;
+}
+
+/* Mensajes con formato clásico MSN */
+.msn-chat .chat-body .msg {
+  margin-bottom: 7px;
+  word-break: break-word;
+}
+.msn-chat .chat-body .msg .who {
+  font-weight: 700;
+  color: #0c3b7a;
+  font-size: 11px;
+}
+.msn-chat .chat-body .msg.ana .who {
+  color: #0c3b7a;
+}
+.msn-chat .chat-body .msg .time {
+  font-weight: normal;
+  font-size: 10px;
+  color: #708090;
+  margin-left: 6px;
+}
+
+/* Mensajes de sistema (zumbido, estado, etc.) */
+.msn-chat .chat-body .msg.nudge {
+  display: inline-block;
+  padding: 3px 8px;
+  background: #fff8e8;
+  border: 1px solid #edd59b;
+  border-radius: 3px;
+  color: #7a5814;
+  font-style: italic;
+  font-size: 11px;
+  margin: 4px 0 6px 0;
+}
+
+.msn-chat .chat-body .msg-date {
+  text-align: center;
+  font-size: 10px;
+  color: #7b8e9f;
+  margin: 8px 0 6px;
+  font-style: italic;
+}
+
+/* Tarjeta de acción interactiva en el chat de MSN */
+.msn-chat .chat-body .msg .chat-action-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 6px;
+  padding: 5px 12px;
+  background: linear-gradient(180deg, #ffffff 0%, #e8f1fb 100%);
+  border: 1px solid #7ea2ce;
+  border-radius: 4px;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  font-family: Tahoma, 'Segoe UI', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: #0c3b7a;
+  outline: none;
+  user-select: none;
+  transition: all 0.12s ease;
+}
+
+.msn-chat .chat-body .msg .chat-action-card:hover {
+  background: linear-gradient(180deg, #f3f8ff 0%, #d2e4f7 100%);
+  border-color: #3b76bb;
+  color: #002e7a;
+  box-shadow: 0 2px 5px rgba(12, 59, 122, 0.2);
+  transform: translateY(-1px);
+}
+
+.msn-chat .chat-body .msg .chat-action-card:active {
+  background: #c3d9f3;
+  transform: translateY(0);
+  box-shadow: inset 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* ============ BARRA DE HERRAMIENTAS DE TEXTO (TOOLBAR) ============ */
+.msn-chat .chat-toolbar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px 4px;
+  background: linear-gradient(180deg, #f0f6fc 0%, #d8e6f5 100%);
+  border: 1px solid #7f9db9;
+  border-top: 1px solid #c5dcf2;
+  border-bottom: none;
+  margin-top: 0;
+  border-radius: 0;
+  flex-shrink: 0;
+}
+
+.msn-chat .chat-toolbar .tbtn {
+  width: 26px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  background: linear-gradient(180deg, #ffffff 0%, #ece9d8 45%, #d6d2c4 100%);
+  border: 1px solid #7a7a7a;
+  border-radius: 3px;
+  box-shadow: inset 1px 1px 0 #ffffff, inset -1px -1px 0 #b0b0b0, 0 1px 1px rgba(0,0,0,0.1);
+  cursor: pointer;
+  padding: 0;
+  color: #222222;
+  transition: all 0.08s ease;
+}
+.msn-chat .chat-toolbar .tbtn:hover {
+  background: linear-gradient(180deg, #ffffff 0%, #ffe9c4 45%, #ffd28a 100%);
+  border-color: #3b6ea5;
+}
+.msn-chat .chat-toolbar .tbtn:active {
+  box-shadow: inset 1px 1px 1px rgba(0,0,0,0.3);
+  transform: translateY(1px);
+}
+
+.msn-chat .chat-toolbar .tbtn.nudge {
+  background: linear-gradient(180deg, #fff2db 0%, #ffdf9e 45%, #fec563 100%);
+  border-color: #c88a1e;
+}
+.msn-chat .chat-toolbar .tbtn.nudge:hover {
+  background: linear-gradient(180deg, #fff7ea 0%, #feeabf 45%, #fed586 100%);
+}
+
+.msn-chat .chat-toolbar .tbtn.disabled {
+  opacity: 0.45;
+  pointer-events: none;
+  filter: grayscale(0.7);
+}
+
+/* ============ MENÚS DE HERRAMIENTAS MSN 2007 (HACIA ARRIBA Y SÓLIDOS) ============ */
+.msn-chat .tool-menu {
+  position: absolute;
+  top: auto !important;
+  bottom: calc(100% + 5px) !important;
+  background: #ffffff !important;
+  border: 1px solid #5b8ec2 !important;
+  border-radius: 4px;
+  box-shadow: 0 5px 22px rgba(0, 25, 70, 0.38), 0 0 0 1px #ffffff inset;
+  z-index: 120;
+  display: none;
+  user-select: none;
+  font-family: 'Tahoma', 'Segoe UI', Arial, sans-serif;
+  color: #1e395b;
+  overflow: hidden;
+}
+.msn-chat .tool-menu.open {
+  display: flex !important;
+  flex-direction: column;
+}
+.msn-chat .tool-menu .tm-header {
+  font-size: 11px;
+  font-weight: bold;
+  color: #0c3b7a;
+  padding: 6px 9px;
+  background: linear-gradient(180deg, #f4f8fe 0%, #d8e8f8 100%);
+  border-bottom: 1px solid #b2cde8;
+  border-radius: 3px 3px 0 0;
+  flex-shrink: 0;
+}
+
+/* 1. Menú de Caligrafía / Formato */
+.msn-chat .tool-menu#font-menu {
+  top: auto !important;
+  bottom: calc(100% + 5px) !important;
+  left: 2px;
+  margin-bottom: 0;
+  width: 260px;
+  padding: 0;
+  background: #ffffff !important;
+}
+.msn-chat .fm-body {
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: #ffffff;
+}
+.msn-chat .fm-row {
+  display: flex;
+  gap: 6px;
+}
+.msn-chat .fm-select {
+  flex: 1;
+  font-family: inherit;
+  font-size: 11px;
+  padding: 3px 5px;
+  border: 1px solid #7f9db9;
+  border-radius: 2px;
+  background: #ffffff;
+  color: #000;
+  outline: none;
+}
+.msn-chat .fm-select.size-select {
+  flex: 0 0 80px;
+}
+.msn-chat .fm-styles-row {
+  display: flex;
+  gap: 4px;
+}
+.msn-chat .fm-style-btn {
+  width: 26px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Tahoma', serif;
+  font-size: 12px;
+  background: linear-gradient(180deg, #ffffff 0%, #ece9d8 100%);
+  border: 1px solid #7f9db9;
+  border-radius: 2px;
+  cursor: pointer;
+  color: #1e395b;
+}
+.msn-chat .fm-style-btn:hover {
+  background: #dbeaf8;
+  border-color: #316ac5;
+}
+.msn-chat .fm-style-btn.active {
+  background: #bfdbfe;
+  border-color: #2563eb;
+  box-shadow: inset 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+.msn-chat .fm-color-title {
+  font-size: 10px;
+  font-weight: 600;
+  color: #556677;
+  margin-top: 2px;
+}
+.msn-chat .fm-colors-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4px;
+}
+.msn-chat .fm-color {
+  height: 18px;
+  border-radius: 2px;
+  cursor: pointer;
+  border: 1px solid rgba(0,0,0,0.25);
+  transition: transform 0.1s, border-color 0.1s;
+}
+.msn-chat .fm-color:hover {
+  transform: scale(1.15);
+  border-color: #000;
+  z-index: 2;
+}
+.msn-chat .fm-color.active {
+  outline: 2px solid #0054e3;
+  outline-offset: 1px;
+}
+
+/* 2. Menú de Emoticonos Clásicos MSN (Hacia arriba, 100% opaco y con scroll XP) */
+.msn-chat .tool-menu#emoji-menu {
+  top: auto !important;
+  bottom: calc(100% + 5px) !important;
+  left: 28px;
+  margin-bottom: 0;
+  width: 272px;
+  padding: 0;
+  background: #ffffff !important;
+}
+.msn-chat .emojis-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 5px;
+  padding: 8px;
+  max-height: 205px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: #ffffff;
+}
+.msn-chat .emo-pick-item {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 3px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  background: #ffffff;
+  transition: all 0.1s ease;
+}
+.msn-chat .emo-pick-item:hover {
+  background: #e2effc;
+  border-color: #6da2db;
+  transform: scale(1.15);
+  box-shadow: 0 1px 3px rgba(0, 30, 80, 0.12);
+  z-index: 2;
+}
+.msn-chat .emo-pick-item .msn-emo {
+  width: 22px;
+  height: 22px;
+}
+
+/* 3. Menú de Guiños MSN (Hacia arriba, 100% opaco y con scroll XP) */
+.msn-chat .tool-menu#winks-menu {
+  top: auto !important;
+  bottom: calc(100% + 5px) !important;
+  left: 56px;
+  margin-bottom: 0;
+  width: 290px;
+  padding: 0;
+  background: #ffffff !important;
+}
+.msn-chat .winks-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  padding: 8px;
+  max-height: 215px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: #ffffff;
+}
+.msn-chat .wink-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 8px;
+  border-radius: 4px;
+  border: 1px solid #c8dbed;
+  background: linear-gradient(180deg, #ffffff 0%, #f3f7fc 100%);
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0, 20, 60, 0.05);
+  transition: all 0.12s ease;
+}
+.msn-chat .wink-item:hover {
+  background: linear-gradient(180deg, #eaf3fe 0%, #d0e4fc 100%);
+  border-color: #3b76ab;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 5px rgba(0, 30, 80, 0.16);
+}
+.msn-chat .wink-item .w-ico {
+  font-size: 20px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.msn-chat .wink-item .w-lbl {
+  font-size: 11px;
+  font-weight: 600;
+  color: #1e395b;
+}
+
+/* Scrollbar retro Windows XP Luna para los menús */
+.msn-chat .emojis-grid::-webkit-scrollbar,
+.msn-chat .winks-grid::-webkit-scrollbar {
+  width: 13px;
+}
+.msn-chat .emojis-grid::-webkit-scrollbar-track,
+.msn-chat .winks-grid::-webkit-scrollbar-track {
+  background: #f1efe2;
+  border-left: 1px solid #d4d0c8;
+}
+.msn-chat .emojis-grid::-webkit-scrollbar-thumb,
+.msn-chat .winks-grid::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #ffffff 0%, #ece9d8 45%, #d4cfbe 50%, #eae7dc 100%);
+  border: 1px solid #7f9db9;
+  border-radius: 2px;
+  box-shadow: inset 1px 1px 0 rgba(255,255,255,0.8);
+}
+.msn-chat .emojis-grid::-webkit-scrollbar-thumb:hover,
+.msn-chat .winks-grid::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #ffffff 0%, #ffe8be 45%, #fed276 50%, #ffdf97 100%);
+  border-color: #3b6ea5;
+}
+
+/* Tarjeta de guiño en el chat */
+.msn-chat .chat-body .msg.wink-card {
+  background: linear-gradient(180deg, #ffffff 0%, #f0f6fd 100%);
+  border: 1px solid #b8d4f2;
+  border-left: 4px solid #0054e3;
+  border-radius: 4px;
+  padding: 6px 10px;
+  margin: 6px 0;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+.msn-chat .chat-body .msg.wink-card .wink-card-header {
+  font-size: 11px;
+  color: #1e395b;
+  margin-bottom: 4px;
+}
+.msn-chat .chat-body .msg.wink-card .wink-replay-btn {
+  font-family: inherit;
+  font-size: 10px;
+  color: #0054e3;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline;
+  font-weight: 600;
+}
+.msn-chat .chat-body .msg.wink-card .wink-replay-btn:hover {
+  color: #d83b01;
+}
+
+/* Mensaje de zumbido auténtico */
+.msn-chat .chat-body .msg.nudge-msg {
+  text-align: center;
+  color: #556677;
+  font-style: italic;
+  font-size: 11px;
+  margin: 6px 0;
+  padding: 4px 8px;
+  background: rgba(220, 235, 250, 0.4);
+  border-top: 1px dashed #b8d4f2;
+  border-bottom: 1px dashed #b8d4f2;
+}
+
+/* ============ EMOTICONOS ANIMADOS MSN ============ */
+.msn-emo {
+  display: inline-block;
+  width: 19px;
+  height: 19px;
+  vertical-align: -3px;
+  margin: 0 1.5px;
+  user-select: none;
+}
+.msn-emo svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+/* Animación Parpadeo Sonrisa */
+@keyframes msnBlink {
+  0%, 90%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.1); }
+}
+.msn-emo-smile .msn-eye-l, .msn-emo-smile .msn-eye-r {
+  animation: msnBlink 3.5s infinite;
+  transform-origin: center;
+}
+/* Animación Pulso Corazón */
+@keyframes msnHeartPulse {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.18); }
+  40% { transform: scale(1.05); }
+  60% { transform: scale(1.15); }
+}
+.msn-emo-heart svg {
+  animation: msnHeartPulse 0.85s infinite ease-in-out;
+  transform-origin: center;
+}
+/* Animación Lengua */
+@keyframes msnTongueWag {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(12deg) scaleX(1.1); }
+}
+.msn-emo-tongue .msn-tongue-flap {
+  animation: msnTongueWag 0.75s infinite ease-in-out;
+  transform-origin: 10px 11.5px;
+}
+/* Animación Guiño */
+@keyframes msnWinkLoop {
+  0%, 80%, 100% { transform: scaleY(1); }
+  90% { transform: scaleY(0.1); }
+}
+.msn-emo-wink .msn-wink-eye {
+  animation: msnWinkLoop 2.5s infinite;
+  transform-origin: 7px 7.5px;
+}
+/* Animación Gafas de sol destello */
+@keyframes msnShadesGlint {
+  0%, 75%, 100% { opacity: 0; transform: translateX(-4px); }
+  15% { opacity: 0.9; transform: translateX(4px); }
+}
+.msn-emo-cool .msn-cool-glint {
+  animation: msnShadesGlint 2.6s infinite ease-in-out;
+}
+/* Animación Vapor de Café */
+@keyframes msnSteamRise {
+  0% { transform: translateY(0); opacity: 0.8; }
+  50% { transform: translateY(-2px); opacity: 0.4; }
+  100% { transform: translateY(-4px); opacity: 0; }
+}
+.msn-emo-coffee .msn-steam-1 {
+  animation: msnSteamRise 1.6s infinite linear;
+}
+.msn-emo-coffee .msn-steam-2 {
+  animation: msnSteamRise 1.6s 0.6s infinite linear;
+}
+/* Animación Mariposa MSN */
+@keyframes msnWingsFlap {
+  0%, 100% { transform: scaleX(1); }
+  50% { transform: scaleX(0.5); }
+}
+.msn-emo-butterfly svg {
+  animation: msnWingsFlap 0.4s infinite ease-in-out;
+  transform-origin: center;
+}
+/* Animación Aureola Ángel */
+@keyframes msnHaloHover {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-1.5px); }
+}
+.msn-emo-angel .msn-halo-ring {
+  animation: msnHaloHover 1.8s infinite ease-in-out;
+}
+/* Animación Lágrima */
+@keyframes msnTearFall {
+  0% { transform: translateY(0); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translateY(3px); opacity: 0; }
+}
+.msn-emo-cry .msn-tear-drop {
+  animation: msnTearFall 1.3s infinite ease-in;
+}
+/* Animación Beso */
+@keyframes msnKissPucker {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+.msn-emo-kiss .msn-kiss-lips {
+  animation: msnKissPucker 1.2s infinite ease-in-out;
+  transform-origin: 10px 10px;
+}
+
+/* ============ CUADRO DE ENTRADA Y BOTÓN ENVIAR ============ */
+.msn-chat .chat-input {
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border: 1px solid #7f9db9;
+  border-radius: 0 0 2px 2px;
+  box-shadow: inset 1px 1px 2px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.msn-chat .chat-input-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 4px 6px;
+}
+
+.msn-chat .chat-input textarea {
+  flex: 1;
+  padding: 4px 75px 4px 4px;
+  font-family: 'Tahoma', Arial, sans-serif;
+  font-size: 12px;
+  border: none;
+  background: transparent;
+  outline: none;
+  resize: none;
+  min-height: 32px;
+  height: 38px;
+  line-height: 1.35;
+  box-sizing: border-box;
+}
+
+/* Botón Enviar estilo Luna Messenger */
+.msn-chat .chat-input .send-btn {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  bottom: 6px;
+  width: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Tahoma', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: #0c3366;
+  background: var(--wlm-send-grad);
+  border: 1px solid #7a7a7a;
+  border-radius: 3px;
+  box-shadow: inset 1px 1px 0 #ffffff, inset -1px -1px 0 #b8b4a6, 0 1px 2px rgba(0,0,0,0.12);
+  cursor: pointer;
+  transition: all 0.08s ease;
+}
+.msn-chat .chat-input .send-btn:hover {
+  background: var(--wlm-send-hover);
+  border-color: #3b6ea5;
+  color: #052044;
+}
+.msn-chat .chat-input .send-btn:active {
+  background: var(--wlm-send-active);
+  box-shadow: inset 1px 1px 2px rgba(0,0,0,0.3);
+  transform: translateY(1px);
+}
+.msn-chat .chat-input .send-btn.disabled {
+  opacity: 0.5;
+  cursor: default;
+  pointer-events: none;
+}
+
+/* ============ CARRIL DE PREGUNTAS SUGERIDAS (100% VISIBLE Y BIEN AJUSTADO) ============ */
+.msn-chat .chat-quick {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 5px 6px;
+  background: linear-gradient(180deg, #f3f8fd 0%, #dcebfc 100%);
+  border: 1px solid #7f9db9;
+  border-bottom: 1px solid #b8d2eb;
+  margin-top: 3px;
+  border-radius: 3px 3px 0 0;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.msn-chat .chat-quick .quick-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0 1px;
+}
+
+.msn-chat .chat-quick .quick-title {
+  font-size: 10px;
+  font-weight: 700;
+  color: #1a426e;
+  letter-spacing: 0.1px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.msn-chat .chat-quick .quick-hint {
+  font-size: 9px;
+  color: #5c7895;
+  font-style: italic;
+}
+
+.msn-chat .chat-quick .quick-scroll-wrap {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.msn-chat .chat-quick .qbtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 6px;
+  font-family: 'Tahoma', 'Segoe UI', Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  background: linear-gradient(180deg, #ffffff 0%, #f4f8fd 45%, #e1edf8 100%);
+  border: 1px solid #8fadce;
+  border-radius: 11px;
+  color: #0c3b7a;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0, 30, 80, 0.08);
+  min-width: 0;
+  box-sizing: border-box;
+  user-select: none;
+  transition: all 0.12s ease;
+  text-align: center;
+}
+
+.msn-chat .chat-quick .qbtn .qlab {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.25;
+  letter-spacing: 0.1px;
+}
+
+.msn-chat .chat-quick .qbtn:hover {
+  background: linear-gradient(180deg, #ffffff 0%, #e7f2ff 45%, #cae2fc 100%);
+  border-color: #316ac5;
+  color: #002255;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 30, 80, 0.14);
+}
+
+.msn-chat .chat-quick .qbtn:active {
+  background: #c3daf5;
+  transform: translateY(1px);
+  box-shadow: inset 1px 1px 1px rgba(0, 30, 80, 0.2);
+}
+
+.msn-chat .chat-quick .qbtn.disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+/* En ventana maximizada, las preguntas se distribuyen en una sola fila */
+.msn-chat.maximized .chat-quick .quick-scroll-wrap {
+  grid-template-columns: repeat(8, 1fr);
+}
+
+/* Indicador de contacto escribiendo */
+.msn-chat .chat-typing {
+  font-size: 11px;
+  color: #536b85;
+  font-style: italic;
+  padding: 3px 6px 0;
+  min-height: 16px;
+  visibility: hidden;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.msn-chat .chat-typing.show {
+  visibility: visible;
+}
+.msn-chat .chat-typing svg {
+  width: 12px;
+  height: 12px;
+  animation: aShake 0.6s infinite ease-in-out;
+}
+
+/* ============ COLUMNA DERECHA: PROTAGONISMO DUAL WLM 2007 (ANA & USUARIO) ============ */
+.msn-chat .chat-right {
+  width: 174px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 6px;
+  background: linear-gradient(180deg, #e4effb 0%, #c9def5 100%);
+  border-left: 1px solid #9bbadc;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* Marco de imagen de visualización (DP Box) para Ana y Usuario */
+.msn-chat .chat-right .dp-box {
+  width: 140px;
+  height: 140px;
+  position: relative;
+  padding: 4px;
+  border-radius: 7px;
+  /* Bisel vidriado Windows Live Messenger 2007 */
+  background: linear-gradient(135deg, #ffffff 0%, #d8e8f9 35%, #92bce6 100%);
+  box-shadow: 0 3px 10px rgba(0, 30, 80, 0.2), inset 0 0 0 1px #ffffff;
+  border: 1px solid #7ba5cc;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.25s ease;
+  overflow: hidden;
+}
+
+/* Indicador de habla activa de Ana: aura azul brillante */
+.msn-chat .chat-right .dp-box.speaking {
+  border-color: #2b7ae2;
+  box-shadow: 0 0 0 3px #5ca6ff, 0 3px 14px rgba(0, 80, 200, 0.4), inset 0 0 0 1px #ffffff;
+}
+
+.msn-chat .chat-right .dp-box::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  background: #ffffff;
+  border-radius: 4px;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Contenedor de recorte para el avatar y gatito Kali (130x130px) */
+.msn-chat .chat-right .dp-box .avatar-cat-clip {
+  position: relative;
+  width: 130px;
+  height: 130px;
+  min-width: 130px;
+  min-height: 130px;
+  max-width: 130px;
+  max-height: 130px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 4px;
+  z-index: 2;
+  background: #ffffff;
+}
+
+/* Imagen de Ana: nítida, pixel-art auténtico */
+.msn-chat .chat-right .dp-box #chat-avatar,
+.msn-chat .chat-right .dp-box img {
+  width: 100%;
+  height: 100%;
+  min-width: 100%;
+  min-height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+  border-radius: 4px;
+  display: block;
+  position: relative;
+  z-index: 1;
+}
+
+/* Contenedor del avatar del usuario visitante (grande, estilo MSN 2007) */
+.msn-chat .chat-right .dp-box.user {
+  margin-top: auto;
+}
+
+.msn-chat .chat-right .dp-box.user .dp-user {
+  position: relative;
+  width: 130px;
+  height: 130px;
+  min-width: 130px;
+  min-height: 130px;
+  max-width: 130px;
+  max-height: 130px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  z-index: 2;
+  background: linear-gradient(180deg, #d8e8f8 0%, #b4d2f0 100%);
+  border: 1px solid #8badcf;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.7);
+}
+
+.msn-chat .chat-right .dp-box.user .dp-user svg {
+  width: 68px;
+  height: 68px;
+  fill: #2b5d8f;
+  opacity: 0.85;
+  filter: drop-shadow(0 1px 1px rgba(255,255,255,0.8));
+}
+
+/* Etiquetas y estados de los avatares */
+.msn-chat .chat-right .dp-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #0c3b7a;
+  margin-top: 2px;
+  text-align: center;
+  max-width: 164px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: 0.1px;
+}
+
+.msn-chat .chat-right .dp-label.user-label {
+  color: #1e395b;
+}
+
+/* Submensaje / Mensaje personal de Ana */
+.msn-chat .chat-right .dp-substatus {
+  font-size: 10px;
+  color: #3b5a7a;
+  text-align: center;
+  line-height: 1.2;
+  padding: 2px 4px;
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(140, 180, 220, 0.5);
+  border-radius: 4px;
+  max-width: 164px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  justify-content: center;
+  margin-top: 1px;
+}
+.msn-chat .chat-right .dp-substatus .dp-music {
+  color: #0066cc;
+  font-weight: bold;
+}
+
+/* Estado de conexión del usuario */
+.msn-chat .chat-right .dp-user-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 10px;
+  color: #277916;
+  margin-top: 1px;
+}
+
+.msn-chat .chat-right .dp-user-status .u-orb {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #9eed47, #3da010 70%, #1e5904);
+  border: 1px solid #ffffff;
+  box-shadow: 0 0 2px #3da010;
+}
+
+/* ============ SACUDIDA DE ZUMBIDO (NUDGE) ============ */
+@keyframes msnNudgeShake {
+  0%, 100% { transform: translate(0, 0); }
+  10% { transform: translate(-7px, -4px); }
+  20% { transform: translate(7px, 4px); }
+  30% { transform: translate(-7px, 3px); }
+  40% { transform: translate(6px, -3px); }
+  50% { transform: translate(-5px, 2px); }
+  60% { transform: translate(5px, -2px); }
+  70% { transform: translate(-3px, 1px); }
+  80% { transform: translate(3px, -1px); }
+  90% { transform: translate(-1px, 0); }
+}
+
+.msn-chat.shaking {
+  animation: msnNudgeShake 0.75s ease-in-out !important;
+}
+
+/* ============ PREVENCIÓN DE CONFLICTO CON AGARRADERAS DE REDIMENSIONAMIENTO ============ */
+.msn-chat .xp-resizer {
+  z-index: 100;
+  pointer-events: auto;
+}
+.msn-chat .xp-r-top {
+  top: -4px;
+  height: 8px;
+  left: 8px;
+  right: 80px; /* No bloquea los botones minimizar, maximizar, cerrar */
+}
+.msn-chat .xp-r-tr {
+  top: -4px;
+  right: -4px;
+  width: 14px;
+  height: 14px;
+  z-index: 100;
+}
+.msn-chat .xp-resize-grip {
+  bottom: 2px;
+  right: 2px;
+  z-index: 35;
+}
+
+/* ============ RESPONSIVE (MÓVIL / PANTALLAS PEQUEÑAS) ============ */
+@media (max-width: 768px) {
+  .msn-chat {
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: calc(100vh - 30px) !important;
+    max-height: calc(100vh - 30px) !important;
+    border-radius: 0 !important;
+  }
+  .msn-chat .chat-right {
+    width: 95px;
+    padding: 6px 3px;
+  }
+  .msn-chat .chat-right .dp-box,
+  .msn-chat .chat-right .dp-box.user {
+    width: 82px;
+    height: 82px;
+    padding: 2px;
+  }
+  .msn-chat .chat-right .dp-box .avatar-cat-clip,
+  .msn-chat .chat-right .dp-box.user .dp-user {
+    width: 76px;
+    height: 76px;
+    min-width: 76px;
+    min-height: 76px;
+    max-width: 76px;
+    max-height: 76px;
+  }
+  .msn-chat .chat-right .dp-box #chat-avatar,
+  .msn-chat .chat-right .dp-box img {
+    min-height: 76px;
+  }
+  .msn-chat .chat-right .dp-box.user .dp-user svg {
+    width: 40px;
+    height: 40px;
+  }
+  .msn-chat .chat-right .dp-substatus {
+    display: none;
+  }
+  .msn-chat .chat-right .dp-label {
+    font-size: 9px;
+  }
+  .msn-chat .chat-right .dp-user-status {
+    font-size: 8px;
+  }
+  .msn-chat .c-header-actions {
+    display: none;
+  }
+  .msn-chat .chat-quick .quick-header .quick-hint {
+    display: none;
+  }
+  .msn-chat .chat-quick .quick-scroll-wrap {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3px;
+  }
+  .msn-chat .chat-quick .qbtn {
+    padding: 3px 3px;
+    font-size: 10px;
+  }
+}
+
+/* ==========================================================================
+   VENTANA DE CONTACTOS MESSENGER (WLM 2007 BUDDY LIST) — ESTILO AUTÉNTICO XP
+   ========================================================================== */
+.msn {
+  position: absolute;
+  top: 50px;
+  right: 20px;
+  width: 300px;
+  height: 560px;
+  max-height: calc(100vh - 45px);
+  background: linear-gradient(180deg, #e6f1fc 0%, #d2e4f7 35%, #b9d5f3 100%);
+  border: 1px solid #487cb8;
+  border-radius: 6px 6px 0 0;
+  box-shadow: 0 8px 24px rgba(0, 20, 50, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  display: none;
+  flex-direction: column;
+  z-index: 24;
+  font-family: 'Tahoma', 'Segoe UI', Arial, sans-serif;
+  user-select: none;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.msn.maximized {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: auto !important;
+  width: 100% !important;
+  height: calc(100vh - 30px) !important;
+  border-radius: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Barra de título WLM */
+.msn .msn-title {
+  height: 28px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 4px 0 7px;
+  background: var(--wlm-title-active);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: move;
+  border-top-left-radius: 5px;
+  border-top-right-radius: 5px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  flex-shrink: 0;
+}
+.msn.inactive-window .msn-title {
+  background: var(--wlm-title-inactive);
+  color: #dbe7f7;
+}
+.msn .msn-title .tb-ico {
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.msn .msn-title .tb-ico svg {
+  width: 16px;
+  height: 16px;
+  filter: drop-shadow(0 1px 1px rgba(0,0,0,0.35));
+}
+.msn .msn-title .title {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 1px 1px 2px rgba(0, 20, 60, 0.85);
+  font-size: 12px;
+  font-weight: bold;
+}
+.msn .msn-title .btn {
+  width: 21px;
+  height: 21px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Tahoma, sans-serif;
+  font-size: 11px;
+  font-weight: bold;
+  background: linear-gradient(180deg, #3886f7 0%, #1f6ce6 45%, #0e56cc 50%, #125ed6 100%) !important;
+  border: 1px solid #ffffff !important;
+  border-radius: 3px;
+  box-shadow: inset 1px 1px 0 rgba(255,255,255,0.75), inset -1px -1px 0 rgba(0,0,0,0.3), 1px 1px 1px rgba(0,0,0,0.25);
+  color: #ffffff !important;
+  cursor: pointer;
+  margin-left: 2px;
+  flex-shrink: 0;
+  padding: 0;
+}
+.msn .msn-title .btn svg {
+  display: block;
+  pointer-events: none;
+}
+.msn .msn-title .btn:hover {
+  background: linear-gradient(180deg, #5b9bf8 0%, #307bee 45%, #1860d5 50%, #256be0 100%) !important;
+}
+.msn .msn-title .btn.close {
+  background: linear-gradient(180deg, #e46850 0%, #d84528 45%, #c0280c 50%, #b82307 100%) !important;
+  margin-left: 3px;
+}
+.msn .msn-title .btn.close:hover {
+  background: linear-gradient(180deg, #f07d67 0%, #e8583c 45%, #cf3518 50%, #c42d10 100%) !important;
+}
+
+/* Cabecera del usuario (Display Picture + Estado + Mensaje personal) */
+.msn .msn-user-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  background: linear-gradient(180deg, #ffffff 0%, #ebf4fd 45%, #d5e5f7 95%, #c0daf3 100%);
+  border-bottom: 1px solid #9bbadc;
+  box-shadow: 0 1px 2px rgba(0, 20, 50, 0.08);
+  flex-shrink: 0;
+}
+.msn .msn-avatar-wrap {
+  width: 52px;
+  height: 52px;
+  background: #ffffff;
+  border: 1px solid #7ba5cc;
+  border-radius: 4px;
+  padding: 2px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.18), inset 0 0 0 1px #ffffff;
+  position: relative;
+  flex-shrink: 0;
+}
+.msn .msn-avatar-wrap .avatar-cat-clip {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  border-radius: 2px;
+}
+.msn .msn-avatar-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.msn .msn-avatar-orb {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #9eed47, #3da010 70%, #1e5904);
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.35);
+}
+.msn .msn-user-details {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+.msn .msn-user-nick {
+  font-size: 13px;
+  font-weight: 700;
+  color: #0c3b7a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.msn .msn-status-select {
+  font-size: 11px;
+  color: #277916;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+.msn .msn-user-psm {
+  font-size: 10.5px;
+  color: #556c86;
+  font-style: italic;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 1px;
+}
+
+/* Buscador de contactos */
+.msn .msn-search-box {
+  padding: 4px 8px;
+  background: #eef5fc;
+  border-bottom: 1px solid #b2cbe5;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.msn .msn-search-input {
+  flex: 1;
+  border: 1px solid #7f9db9;
+  border-radius: 2px;
+  padding: 3px 6px;
+  font-size: 11px;
+  background: #ffffff;
+  outline: none;
+  font-family: inherit;
+}
+
+/* Pestañas de contactos / grupos */
+.msn .msn-tabs {
+  display: flex;
+  background: #dfeaf5;
+  border-bottom: 1px solid #8eabca;
+  flex-shrink: 0;
+}
+.msn .msn-tabs .tab {
+  flex: 1;
+  text-align: center;
+  padding: 5px 6px;
+  font-size: 11px;
+  font-weight: 500;
+  color: #2a5585;
+  cursor: pointer;
+  border-right: 1px solid #b5cde2;
+  transition: all 0.1s ease;
+}
+.msn .msn-tabs .tab:last-child {
+  border-right: none;
+}
+.msn .msn-tabs .tab.active {
+  background: #ffffff;
+  color: #0c3b7a;
+  font-weight: 700;
+  border-bottom: 1px solid #ffffff;
+  margin-bottom: -1px;
+}
+
+/* Lista de contactos */
+.msn .msn-list {
+  flex: 1;
+  overflow-y: auto;
+  background: #ffffff;
+  padding: 4px 2px;
+}
+.msn .msn-list .group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #1e4b85;
+  background: linear-gradient(180deg, #edf4fc 0%, #e2effa 100%);
+  border-top: 1px solid #d4e5f7;
+  border-bottom: 1px solid #d4e5f7;
+  cursor: pointer;
+  margin: 3px 0 2px;
+}
+.msn .msn-list .contact-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  margin: 1px 4px;
+  transition: background 0.1s ease;
+}
+.msn .msn-list .contact-item:hover {
+  background: #e5f1fb;
+  border-color: #70a0d0;
+}
+.msn .msn-list .contact-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.msn .msn-list .contact-dot.online {
+  background: radial-gradient(circle at 35% 35%, #9eed47, #3da010 70%, #1e5904);
+  box-shadow: 0 0 3px #3da010;
+}
+.msn .msn-list .contact-dot.away {
+  background: radial-gradient(circle at 35% 35%, #ffe066, #e6a800 70%, #805c00);
+}
+.msn .msn-list .contact-dot.offline {
+  background: #a0aec0;
+}
+.msn .msn-list .contact-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+.msn .msn-list .contact-name {
+  font-size: 11px;
+  font-weight: 600;
+  color: #0c3366;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.msn .msn-list .contact-sub {
+  font-size: 10px;
+  color: #64748b;
+  font-style: italic;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Pie de página WLM con accesos directos */
+.msn .msn-footer {
+  height: 32px;
+  background: linear-gradient(180deg, #e5f0fa 0%, #cce0f5 100%);
+  border-top: 1px solid #9abddf;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+  flex-shrink: 0;
+}
+.msn .msn-footer-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10.5px;
+  color: #1a4270;
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+.msn .msn-footer-btn:hover {
+  background: rgba(255, 255, 255, 0.6);
+  border-color: #8bb1d8;
+}

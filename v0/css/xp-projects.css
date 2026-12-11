@@ -1,0 +1,1664 @@
+/* ==========================================================================
+   WINDOWS XP "MIS PROYECTOS" — LUNA EXPLORER STYLESHEET (V2)
+   Authentic Luna Chrome, Resizable Windows & Zero Content Clipping
+   100% Original Vector & CSS Implementation (Zero Copyright Invalidation)
+   ========================================================================== */
+
+/* ============ VENTANA PRINCIPAL DE MIS PROYECTOS ============ */
+#win-works.xp-explorer-window {
+  top: 45px;
+  left: 140px;
+  width: 840px;
+  height: 560px;
+  max-width: calc(100vw - 20px);
+  max-height: calc(100vh - 40px);
+  min-width: 380px;
+  min-height: 280px;
+  display: none;
+  flex-direction: column;
+  background: var(--xp-face);
+  border: 3px solid #0054e3;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+  box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.45);
+  box-sizing: border-box;
+  position: absolute;
+}
+
+/* ============ MARCO DE VENTANAS LUNA XP (BORDES Y ESQUINAS) ============ */
+.window,
+.modal-window,
+.win-project,
+#win-works.xp-explorer-window {
+  border: 3px solid #0054e3 !important;
+  border-top-left-radius: 8px !important;
+  border-top-right-radius: 8px !important;
+  box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.45) !important;
+  box-sizing: border-box !important;
+}
+
+/* Reglas cuando la ventana está MAXIMIZADA */
+.window.maximized,
+.modal-window.maximized,
+.win-project.maximized,
+#win-works.maximized,
+.msn-chat.maximized,
+.msn.maximized {
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.window.maximized .titlebar,
+.modal-window.maximized .titlebar,
+.win-project.maximized .titlebar,
+#win-works.maximized .titlebar,
+.msn-chat.maximized .chat-title,
+.msn.maximized .msn-title {
+  border-radius: 0 !important;
+}
+.window.maximized .xp-resizer,
+.window.maximized .xp-resize-grip {
+  display: none !important;
+}
+
+/* ============ TITLEBAR LUNA XP (AZUL REAL VIDRIADO) ============ */
+.window .titlebar,
+.win-project .titlebar,
+.modal-window .titlebar,
+.msn .msn-title,
+.msn-chat .chat-title,
+.window.active-window .titlebar,
+.win-project.active-window .titlebar,
+.modal-window.active-window .titlebar,
+.msn.active-window .msn-title,
+.msn-chat.active-window .chat-title {
+  height: 28px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 4px 0 6px;
+  background: linear-gradient(180deg, #0058ee 0%, #3593ff 4%, #288eff 6%, #127dff 8%, #036ffc 10%, #0262ee 14%, #0057e5 20%, #0054e3 90%, #0036a7 100%) !important;
+  font-size: 12px;
+  color: #ffffff !important;
+  font-weight: bold;
+  cursor: move;
+  user-select: none;
+  border-top-left-radius: 5px;
+  border-top-right-radius: 5px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+/* Titlebar en estado INACTIVO (ventana en segundo plano) */
+.window.inactive-window .titlebar,
+.win-project.inactive-window .titlebar,
+.modal-window.inactive-window .titlebar,
+.msn.inactive-window .msn-title,
+.msn-chat.inactive-window .chat-title {
+  background: linear-gradient(180deg, #7697ca 0%, #a2bfe9 4%, #93b5e4 6%, #7fa5dc 8%, #729ad7 10%, #688fd0 14%, #5b83c5 20%, #688bc8 90%, #597ab4 100%) !important;
+  color: #dbe7f7 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.titlebar .tb-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  margin-right: 2px;
+  flex-shrink: 0;
+}
+.titlebar .tb-ico svg {
+  width: 18px;
+  height: 18px;
+  filter: drop-shadow(1px 1px 0 rgba(0,0,0,0.3));
+}
+.titlebar .title {
+  flex: 1;
+  text-align: left;
+  font-weight: bold;
+  font-size: 12px;
+  padding-left: 2px;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.7);
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.inactive-window .titlebar .title {
+  text-shadow: 1px 1px 1px rgba(0,0,0,0.35);
+  color: #e2edfb;
+}
+
+/* ============ BOTONES DE CONTROL DE VENTANA LUNA XP ============ */
+.window .titlebar .btn,
+.win-project .titlebar .btn,
+.modal-window .titlebar .btn,
+.msn .msn-title .btn,
+.msn-chat .chat-title .btn {
+  width: 21px;
+  height: 21px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Tahoma, 'Segoe UI', sans-serif;
+  font-size: 11px;
+  font-weight: bold;
+  background: linear-gradient(180deg, #3886f7 0%, #1f6ce6 45%, #0e56cc 50%, #125ed6 100%) !important;
+  border: 1px solid #ffffff !important;
+  border-radius: 3px;
+  box-shadow: inset 1px 1px 0 rgba(255,255,255,0.75), inset -1px -1px 0 rgba(0,0,0,0.3), 1px 1px 1px rgba(0,0,0,0.25);
+  color: #ffffff !important;
+  cursor: pointer;
+  margin-left: 2px;
+  user-select: none;
+  flex-shrink: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+.window .titlebar .btn svg,
+.win-project .titlebar .btn svg,
+.modal-window .titlebar .btn svg,
+.msn .msn-title .btn svg,
+.msn-chat .chat-title .btn svg {
+  display: block;
+  pointer-events: none;
+}
+.window .titlebar .btn:hover,
+.win-project .titlebar .btn:hover,
+.modal-window .titlebar .btn:hover,
+.msn .msn-title .btn:hover,
+.msn-chat .chat-title .btn:hover {
+  background: linear-gradient(180deg, #5b9bf8 0%, #307bee 45%, #1860d5 50%, #256be0 100%) !important;
+  box-shadow: inset 1px 1px 0 #ffffff, inset -1px -1px 0 rgba(0,0,0,0.25);
+}
+.window .titlebar .btn:active,
+.win-project .titlebar .btn:active,
+.modal-window .titlebar .btn:active,
+.msn .msn-title .btn:active,
+.msn-chat .chat-title .btn:active {
+  background: linear-gradient(180deg, #0947b8 0%, #0d52ce 50%, #1e6de7 100%) !important;
+  box-shadow: inset 1px 1px 2px rgba(0,0,0,0.6);
+}
+
+/* Botón Cerrar (Rojo Coral Luna XP) */
+.window .titlebar .btn.close,
+.win-project .titlebar .btn.close,
+.modal-window .titlebar .btn.close,
+.msn .msn-title .btn.close,
+.msn-chat .chat-title .btn.close {
+  background: linear-gradient(180deg, #e46850 0%, #d84528 45%, #c0280c 50%, #b82307 100%) !important;
+  border-color: #ffffff !important;
+  color: #ffffff !important;
+  margin-left: 3px;
+}
+.window .titlebar .btn.close:hover,
+.win-project .titlebar .btn.close:hover,
+.modal-window .titlebar .btn.close:hover,
+.msn .msn-title .btn.close:hover,
+.msn-chat .chat-title .btn.close:hover {
+  background: linear-gradient(180deg, #f07d67 0%, #e8583c 45%, #cf3518 50%, #c42d10 100%) !important;
+}
+.window .titlebar .btn.close:active,
+.win-project .titlebar .btn.close:active,
+.modal-window .titlebar .btn.close:active,
+.msn .msn-title .btn.close:active,
+.msn-chat .chat-title .btn.close:active {
+  background: linear-gradient(180deg, #991c06 0%, #b82509 50%, #d84528 100%) !important;
+  box-shadow: inset 1px 1px 2px rgba(0,0,0,0.6);
+}
+
+/* Botones en estado inactivo */
+.window.inactive-window .titlebar .btn,
+.win-project.inactive-window .titlebar .btn,
+.modal-window.inactive-window .titlebar .btn,
+.msn.inactive-window .msn-title .btn,
+.msn-chat.inactive-window .chat-title .btn {
+  background: linear-gradient(180deg, #8ba8d4 0%, #6f92c8 45%, #597fb8 50%, #6286bf 100%) !important;
+  border-color: rgba(255, 255, 255, 0.75) !important;
+  opacity: 0.85;
+}
+.window.inactive-window .titlebar .btn.close,
+.win-project.inactive-window .titlebar .btn.close,
+.modal-window.inactive-window .titlebar .btn.close,
+.msn.inactive-window .msn-title .btn.close,
+.msn-chat.inactive-window .chat-title .btn.close {
+  background: linear-gradient(180deg, #c77b6e 0%, #b85e50 45%, #a64738 50%, #9e3f31 100%) !important;
+  border-color: rgba(255, 255, 255, 0.75) !important;
+  opacity: 0.85;
+}
+
+/* ============ AGARRADERAS DE REDIMENSIONAMIENTO MULTIDIRECCIONAL ============ */
+.xp-resizer {
+  position: absolute;
+  z-index: 210;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.xp-r-top {
+  top: -8px; left: 14px; right: 14px; height: 16px; cursor: ns-resize;
+}
+.xp-r-bottom {
+  bottom: -8px; left: 14px; right: 28px; height: 16px; cursor: ns-resize;
+}
+.xp-r-left {
+  left: -8px; top: 14px; bottom: 14px; width: 16px; cursor: ew-resize;
+}
+.xp-r-right {
+  right: -8px; top: 14px; bottom: 14px; width: 16px; cursor: ew-resize;
+}
+.xp-r-tl {
+  top: -8px; left: -8px; width: 24px; height: 24px; cursor: nwse-resize; z-index: 212;
+}
+.xp-r-tr {
+  top: -8px; right: -8px; width: 24px; height: 24px; cursor: nesw-resize; z-index: 212;
+}
+.xp-r-bl {
+  bottom: -8px; left: -8px; width: 24px; height: 24px; cursor: nesw-resize; z-index: 212;
+}
+.xp-r-br {
+  bottom: -4px; right: -4px; width: 28px; height: 28px; cursor: nwse-resize; z-index: 215;
+}
+
+/* Agarre diagonal clásico XP en esquina inferior derecha */
+.xp-resize-grip {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  width: 16px;
+  height: 16px;
+  cursor: nwse-resize;
+  z-index: 214;
+  touch-action: none;
+  background-image: 
+    radial-gradient(circle, #ffffff 1.2px, transparent 1.6px),
+    radial-gradient(circle, #555555 1.2px, transparent 1.6px);
+  background-size: 4px 4px;
+  background-position: 2px 2px, 1px 1px;
+}
+
+/* Modo redimensionamiento activo global */
+body.xp-resizing,
+body.xp-resizing * {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+body.xp-resizing iframe {
+  pointer-events: none !important;
+}
+
+/* ============ BARRA DE MENÚS XP ============ */
+.xp-menubar {
+  display: flex;
+  background: #ece9d8;
+  border-bottom: 1px solid #d0ccbf;
+  padding: 1px 4px;
+  font-size: 11px;
+  user-select: none;
+  position: relative;
+  z-index: 40;
+  flex-shrink: 0;
+}
+.xp-menu {
+  position: relative;
+}
+.xp-menu-label {
+  display: block;
+  padding: 3px 6px;
+  cursor: pointer;
+  color: #000;
+  border: 1px solid transparent;
+}
+.xp-menu:hover .xp-menu-label,
+.xp-menu.open .xp-menu-label {
+  background: #316ac5;
+  color: #fff;
+  border-color: #316ac5;
+}
+.xp-menu-drop {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: #fff;
+  border: 1px solid #0054e3;
+  box-shadow: 2px 2px 4px rgba(0,0,0,0.35);
+  min-width: 180px;
+  padding: 2px;
+  z-index: 1000;
+}
+.xp-menu:hover .xp-menu-drop,
+.xp-menu.open .xp-menu-drop {
+  display: block;
+}
+.xp-menu-item {
+  padding: 4px 20px 4px 10px;
+  cursor: pointer;
+  color: #000;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+}
+.xp-menu-item:hover {
+  background: #316ac5;
+  color: #fff;
+}
+.xp-menu-item .xp-chk {
+  width: 12px;
+  font-weight: bold;
+}
+.xp-menu-sep {
+  height: 1px;
+  background: #d0d0d0;
+  margin: 3px 4px;
+}
+
+/* ============ BARRA DE HERRAMIENTAS XP ============ */
+.xp-toolbar {
+  display: flex;
+  align-items: center;
+  background: linear-gradient(180deg, #fbfbfb 0%, #ece9d8 50%, #e2ded0 100%);
+  border-bottom: 1px solid #999;
+  padding: 3px 6px;
+  gap: 4px;
+  user-select: none;
+  font-size: 11px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+.xp-tbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  padding: 3px 6px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 11px;
+  color: #000;
+  white-space: nowrap;
+}
+.xp-tbtn:hover:not(:disabled) {
+  background: linear-gradient(180deg, #fff, #ffe9c4 45%, #ffd28a);
+  border-color: #f29b29;
+  box-shadow: inset 1px 1px 0 #fff;
+}
+.xp-tbtn:active:not(:disabled) {
+  background: linear-gradient(180deg, #e4a23b, #fec771);
+  border-color: #c0720a;
+  box-shadow: inset 1px 1px 1px rgba(0,0,0,0.3);
+}
+.xp-tbtn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.xp-tbtn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+}
+.xp-tbtn-icon svg {
+  width: 18px;
+  height: 18px;
+}
+.xp-tsep {
+  width: 1px;
+  height: 22px;
+  background: #aca899;
+  border-right: 1px solid #fff;
+  margin: 0 3px;
+}
+
+/* Buscador instantáneo dentro de la toolbar */
+.xp-search-wrapper {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-top: 1px solid #7f9db9;
+  border-left: 1px solid #7f9db9;
+  border-right: 1px solid #d4d0c8;
+  border-bottom: 1px solid #d4d0c8;
+  padding: 1px 4px;
+  border-radius: 2px;
+  flex: 1;
+  max-width: 250px;
+  min-width: 120px;
+}
+.xp-search-ico {
+  display: inline-flex;
+  margin-right: 4px;
+}
+.xp-search-wrapper input {
+  border: none;
+  outline: none;
+  font-size: 11px;
+  font-family: inherit;
+  width: 100%;
+  background: transparent;
+  color: #1e1a15;
+}
+.xp-search-clear {
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 13px;
+  color: #888;
+  display: none;
+  padding: 0 2px;
+}
+.xp-search-clear:hover {
+  color: #000;
+}
+
+/* Dropdown de vistas */
+.xp-views-dropdown {
+  position: relative;
+}
+.xp-views-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: #fff;
+  border: 1px solid #0054e3;
+  box-shadow: 2px 2px 4px rgba(0,0,0,0.35);
+  min-width: 130px;
+  padding: 2px;
+  z-index: 1000;
+}
+.xp-views-menu.open {
+  display: block;
+}
+.xp-vitem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  cursor: pointer;
+  font-size: 11px;
+}
+.xp-vitem:hover {
+  background: #316ac5;
+  color: #fff;
+}
+.xp-vitem.active {
+  background: #e5efff;
+  border: 1px dotted #316ac5;
+  color: #0a246a;
+  font-weight: 600;
+}
+.xp-vitem.active:hover {
+  background: #316ac5;
+  color: #fff;
+}
+.xp-arrow-down {
+  font-size: 9px;
+  margin-left: 2px;
+}
+
+/* ============ BARRA DE DIRECCIONES XP ============ */
+.xp-addressbar {
+  display: flex;
+  align-items: center;
+  background: #ece9d8;
+  border-bottom: 1px solid #999;
+  padding: 2px 6px;
+  gap: 6px;
+  font-size: 11px;
+  flex-shrink: 0;
+}
+.xp-addr-label {
+  color: #555;
+  white-space: nowrap;
+}
+.xp-addr-input-wrap {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-top: 1px solid #7a7a7a;
+  border-left: 1px solid #7a7a7a;
+  border-right: 1px solid #fff;
+  border-bottom: 1px solid #fff;
+  padding: 1px 4px;
+  flex: 1;
+  height: 22px;
+  min-width: 0;
+}
+.xp-addr-ico {
+  display: inline-flex;
+  align-items: center;
+  margin-right: 4px;
+  flex-shrink: 0;
+}
+.xp-addr-input-wrap input {
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 11px;
+  font-family: inherit;
+  color: #000;
+  background: transparent;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.xp-addr-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 8px;
+  height: 22px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: bold;
+  color: #0e4c19;
+  background: linear-gradient(180deg, #f7fdf8 0%, #d4ecd6 45%, #b5e0b8 100%);
+  border: 1px solid #3c824c;
+  border-radius: 3px;
+  cursor: pointer;
+  box-shadow: inset 1px 1px 0 #fff;
+  flex-shrink: 0;
+}
+.xp-addr-go:hover {
+  background: linear-gradient(180deg, #fff 0%, #e2f7e4 45%, #caeccd 100%);
+  border-color: #276934;
+}
+.xp-go-ico {
+  color: #17932d;
+  font-size: 12px;
+}
+
+/* ============ CUERPO PRINCIPAL DEL EXPLORADOR (SPLIT) ============ */
+.xp-explorer-main {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  background: #fff;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ============ SIDEBAR IZQUIERDO: TAREAS DE CARPETA ============ */
+.xp-sidebar {
+  width: 220px;
+  background: linear-gradient(180deg, #748aff 0%, #4057d3 50%, #203bb5 100%);
+  padding: 8px 6px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  user-select: none;
+  flex-shrink: 0;
+  transition: width 0.2s ease, margin-left 0.2s ease;
+  box-sizing: border-box;
+}
+@media (max-width: 640px) {
+  .xp-sidebar {
+    width: 175px;
+    padding: 6px 4px;
+  }
+}
+.xp-sidebar.collapsed {
+  margin-left: -220px;
+}
+
+/* Scrollbar retro estilizado en sidebar */
+.xp-sidebar::-webkit-scrollbar {
+  width: 14px;
+}
+.xp-sidebar::-webkit-scrollbar-track {
+  background: #ece9d8;
+  border-left: 1px solid #999;
+}
+.xp-sidebar::-webkit-scrollbar-thumb {
+  background: #d4d0c8;
+  border: 1px solid #fff;
+  box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #7a7a7a;
+}
+
+/* Tarjeta de tareas XP */
+.xp-taskcard {
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+  flex-shrink: 0;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.xp-taskcard-header {
+  background: linear-gradient(to right, #ffffff 0%, #c1d6fb 50%, #87a7e8 100%);
+  padding: 4px 8px;
+  font-weight: bold;
+  font-size: 11px;
+  color: #0c327d;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  border-top: 1px solid #ffffff;
+  border-left: 1px solid #ffffff;
+}
+.xp-taskcard-header:hover {
+  color: #002266;
+}
+.xp-taskcard-chevron {
+  font-size: 9px;
+  transition: transform 0.2s ease;
+}
+.xp-taskcard.closed .xp-taskcard-chevron {
+  transform: rotate(180deg);
+}
+.xp-taskcard.closed .xp-taskcard-body {
+  display: none;
+}
+.xp-taskcard-body {
+  background: #d6e4f6;
+  border-left: 1px solid #ffffff;
+  border-right: 1px solid #ffffff;
+  border-bottom: 1px solid #ffffff;
+  padding: 6px 8px;
+  font-size: 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Elementos de tarea */
+.xp-taskitem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #215dc6;
+  cursor: pointer;
+  padding: 2px 2px;
+  border-radius: 2px;
+}
+.xp-taskitem:hover {
+  text-decoration: underline;
+  color: #002999;
+}
+.xp-tico {
+  font-size: 14px;
+}
+.xp-ttext {
+  font-size: 11px;
+}
+
+/* Filtros por especialidad */
+.xp-filter-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 4px;
+  cursor: pointer;
+  color: #215dc6;
+  border-radius: 2px;
+}
+.xp-filter-item:hover {
+  background: rgba(255,255,255,0.6);
+  color: #002999;
+}
+.xp-filter-item.active {
+  background: #316ac5;
+  color: #fff;
+  font-weight: 600;
+}
+.xp-fdot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* Tarjeta de detalles dinámicos en la sidebar */
+.xp-card-details .xp-taskcard-body {
+  background: #eef4fc;
+}
+.xp-detail-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.xp-detail-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.xp-detail-top > div {
+  min-width: 0;
+  overflow: hidden;
+}
+.xp-detail-icon {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+}
+.xp-detail-icon svg {
+  width: 100%;
+  height: 100%;
+}
+.xp-detail-name {
+  font-weight: bold;
+  font-size: 12px;
+  color: #0a246a;
+  word-break: break-word;
+}
+.xp-detail-cat {
+  font-size: 10px;
+  color: #555;
+  word-break: break-word;
+}
+.xp-detail-desc {
+  font-size: 11px;
+  color: #222;
+  line-height: 1.35;
+  word-break: break-word;
+}
+.xp-detail-kpi-box {
+  background: #fff;
+  border: 1px solid #bcd1eb;
+  padding: 5px 6px;
+  border-radius: 3px;
+  margin-top: 2px;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.xp-kpi-val {
+  font-weight: bold;
+  color: #0054e3;
+  font-size: 11px;
+}
+.xp-kpi-lbl {
+  font-size: 9px;
+  color: #666;
+}
+.xp-detail-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  margin-top: 3px;
+}
+.xp-detail-chip {
+  background: #fff;
+  border: 1px solid #7da2ce;
+  font-size: 9px;
+  padding: 1px 4px;
+  border-radius: 2px;
+  color: #0a246a;
+  word-break: break-word;
+}
+.xp-detail-action-btn {
+  margin-top: 6px;
+  padding: 4px 8px;
+  background: linear-gradient(180deg, #fbfbfb 0%, #ece9d8 50%, #dcd8c8 100%);
+  border: 1px solid #003c74;
+  border-radius: 3px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: bold;
+  color: #0a246a;
+  cursor: pointer;
+  text-align: center;
+  box-shadow: inset 1px 1px 0 #fff;
+}
+.xp-detail-action-btn:hover {
+  background: linear-gradient(180deg, #fff, #ffe9c4 45%, #ffd28a);
+  border-color: #f29b29;
+}
+
+/* ============ ÁREA DE ARCHIVOS (VISTAS) ============ */
+.xp-fileview {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  background: #fff;
+  overflow-y: auto;
+  overflow-x: auto;
+  user-select: none;
+  box-sizing: border-box;
+}
+
+/* Vista 1: Mosaicos (Tiles) - Adaptable y sin zonas cortadas */
+.xp-fileview.view-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 10px;
+  padding: 12px;
+  align-content: flex-start;
+}
+.xp-tile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  cursor: pointer;
+  background: #fff;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.xp-tile:hover {
+  background: #eef4fc;
+  border-color: #bcd1eb;
+}
+.xp-tile.selected {
+  background: #316ac5;
+  border-color: #1b498f;
+  color: #fff;
+}
+.xp-tile-icon {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.xp-tile-icon svg {
+  width: 42px;
+  height: 42px;
+  filter: drop-shadow(2px 2px 2px rgba(0,0,0,0.25));
+}
+.xp-tile-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+}
+.xp-tile-title {
+  font-size: 12px;
+  font-weight: bold;
+  color: #000;
+  word-break: break-word;
+}
+.xp-tile.selected .xp-tile-title {
+  color: #fff;
+}
+.xp-tile-cat {
+  font-size: 10px;
+  color: #555;
+  word-break: break-word;
+}
+.xp-tile.selected .xp-tile-cat {
+  color: #dbeaff;
+}
+.xp-tile-meta {
+  font-size: 10px;
+  color: #0a246a;
+  font-weight: 500;
+  word-break: break-word;
+}
+.xp-tile.selected .xp-tile-meta {
+  color: #ffe9c4;
+}
+
+/* Vista 2: Iconos Grandes */
+.xp-fileview.view-icons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 16px 12px;
+  padding: 16px;
+  align-content: flex-start;
+  text-align: center;
+}
+.xp-icon-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  padding: 6px 4px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  min-width: 0;
+}
+.xp-icon-item:hover {
+  background: #eef4fc;
+  border-color: #bcd1eb;
+}
+.xp-icon-item.selected {
+  background: #e5efff;
+  border-color: #316ac5;
+}
+.xp-icon-item .xp-ii-ico {
+  width: 48px;
+  height: 48px;
+}
+.xp-icon-item .xp-ii-ico svg {
+  width: 48px;
+  height: 48px;
+  filter: drop-shadow(2px 2px 2px rgba(0,0,0,0.25));
+}
+.xp-icon-item .xp-ii-title {
+  font-size: 11px;
+  padding: 1px 4px;
+  color: #000;
+  word-break: break-word;
+}
+.xp-icon-item.selected .xp-ii-title {
+  background: #316ac5;
+  color: #fff;
+}
+.xp-icon-item .xp-ii-sub {
+  font-size: 9px;
+  color: #666;
+}
+
+/* Vista 3: Detalles (Tabla con scroll horizontal nativo si se reduce la ventana) */
+.xp-fileview.view-details {
+  padding: 0;
+}
+.xp-details-table {
+  width: 100%;
+  min-width: 580px;
+  border-collapse: collapse;
+  font-size: 11px;
+}
+.xp-details-table th {
+  background: linear-gradient(180deg, #fdfdfd, #ece9d8 50%, #dcd8c8);
+  border-top: 1px solid #fff;
+  border-left: 1px solid #fff;
+  border-right: 1px solid #999;
+  border-bottom: 1px solid #999;
+  padding: 4px 8px;
+  text-align: left;
+  font-weight: 500;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.xp-details-table th:hover {
+  background: linear-gradient(180deg, #fff, #ffe9c4 50%, #ffd28a);
+}
+.xp-details-table td {
+  padding: 5px 8px;
+  border-bottom: 1px solid #f0eee6;
+  white-space: nowrap;
+}
+.xp-details-table tbody tr {
+  cursor: pointer;
+}
+.xp-details-table tbody tr:hover {
+  background: #eef4fc;
+}
+.xp-details-table tbody tr.selected {
+  background: #316ac5;
+  color: #fff;
+}
+.xp-details-table tbody tr.selected td {
+  color: #fff;
+}
+.xp-table-name-cell {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: bold;
+}
+.xp-table-ico {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+.xp-table-ico svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ============ BARRA DE ESTADO XP ============ */
+.xp-statusbar {
+  background: #ece9d8;
+  border-top: 1px solid #999;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  padding: 0 4px;
+  gap: 4px;
+  user-select: none;
+  font-size: 11px;
+  flex-shrink: 0;
+  position: relative;
+}
+.xp-sb-pane {
+  border-top: 1px solid #999;
+  border-left: 1px solid #999;
+  border-right: 1px solid #fff;
+  border-bottom: 1px solid #fff;
+  padding: 1px 8px;
+  color: #333;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+#xp-sb-count {
+  width: 160px;
+}
+#xp-sb-size {
+  flex: 1;
+}
+.xp-sb-zone {
+  width: 160px;
+  gap: 5px;
+}
+.xp-sb-icon {
+  display: inline-flex;
+  width: 14px;
+  height: 14px;
+}
+.xp-sb-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* ============ MENÚ CONTEXTUAL XP (CLIC DERECHO) ============ */
+.xp-context-menu {
+  position: absolute;
+  background: #fff;
+  border: 1px solid #0054e3;
+  box-shadow: 2px 2px 4px rgba(0,0,0,0.35);
+  font-family: Tahoma, sans-serif;
+  font-size: 11px;
+  z-index: 999999;
+  min-width: 180px;
+  padding: 2px;
+  user-select: none;
+}
+.xp-cmenu-item {
+  padding: 4px 18px 4px 10px;
+  cursor: pointer;
+  color: #000;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.xp-cmenu-item:hover {
+  background: #316ac5;
+  color: #fff;
+}
+.xp-cmenu-item.xp-bold {
+  font-weight: bold;
+}
+.xp-cmenu-sep {
+  height: 1px;
+  background: #d0d0d0;
+  margin: 3px 4px;
+}
+
+/* ============ MODAL DE PROPIEDADES XP ============ */
+.xp-props-window {
+  width: 420px;
+  background: #ece9d8;
+  border: 3px solid #0054e3;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+  box-shadow: 4px 4px 14px rgba(0,0,0,0.5);
+  box-sizing: border-box;
+}
+.xp-props-body {
+  padding: 8px 10px;
+}
+.xp-tab-strip {
+  display: flex;
+  gap: 2px;
+  margin-bottom: -1px;
+  position: relative;
+  z-index: 2;
+}
+.xp-tab {
+  background: #d8d4c4;
+  border: 1px solid #999;
+  border-bottom: 1px solid #999;
+  border-radius: 4px 4px 0 0;
+  padding: 4px 12px;
+  font-family: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  color: #000;
+}
+.xp-tab.active {
+  background: #ece9d8;
+  border-top: 2px solid #e68b00;
+  border-left: 1px solid #fff;
+  border-right: 1px solid #999;
+  border-bottom: 1px solid #ece9d8;
+  font-weight: bold;
+}
+.xp-tab-content {
+  display: none;
+  background: #ece9d8;
+  border: 1px solid #fff;
+  border-top: 1px solid #fff;
+  box-shadow: 0 0 0 1px #999;
+  padding: 12px;
+  min-height: 260px;
+  font-size: 11px;
+}
+.xp-tab-content.active {
+  display: block;
+}
+.xp-props-header-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid #d0ccbf;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+}
+.xp-props-hero-ico {
+  width: 42px;
+  height: 42px;
+}
+.xp-props-hero-ico svg {
+  width: 100%;
+  height: 100%;
+}
+.xp-props-input-fake {
+  flex: 1;
+  background: #fff;
+  border-top: 1px solid #7a7a7a;
+  border-left: 1px solid #7a7a7a;
+  border-right: 1px solid #fff;
+  border-bottom: 1px solid #fff;
+  padding: 3px 6px;
+  font-size: 12px;
+  font-weight: bold;
+}
+.xp-props-grid {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  row-gap: 6px;
+  column-gap: 8px;
+  font-size: 11px;
+}
+.xp-props-grid dt {
+  color: #666;
+}
+.xp-props-grid dd {
+  color: #000;
+  font-weight: 500;
+}
+.xp-props-sep {
+  border-bottom: 1px solid #d0ccbf;
+  margin: 8px 0;
+}
+.xp-props-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: 8px 10px;
+  background: #ece9d8;
+  border-top: 1px solid #d0ccbf;
+}
+.xp-dialog-btn {
+  min-width: 75px;
+  height: 23px;
+  padding: 0 10px;
+  font-family: inherit;
+  font-size: 11px;
+  border: 1px solid #003c74;
+  background: linear-gradient(180deg, #fff, #ece9d8 50%, #d8d4c4);
+  border-radius: 3px;
+  cursor: pointer;
+}
+.xp-dialog-btn.default {
+  border: 2px solid #0054e3;
+  font-weight: bold;
+}
+.xp-dialog-btn:hover:not(:disabled) {
+  background: linear-gradient(180deg, #fff, #ffe9c4 45%, #ffd28a);
+  border-color: #f29b29;
+}
+.xp-dialog-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* ============ VENTANAS DE DETALLE DE PROYECTO (VISOR XP) ============ */
+.win-project {
+  top: 60px;
+  left: 200px;
+  width: 780px;
+  height: 560px;
+  max-width: calc(100vw - 20px);
+  max-height: calc(100vh - 40px);
+  min-width: 380px;
+  min-height: 280px;
+  display: none;
+  flex-direction: column;
+  background: #ece9d8;
+  border: 3px solid #0054e3;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+  box-shadow: 2px 2px 10px rgba(0,0,0,0.45);
+  box-sizing: border-box;
+  position: absolute;
+}
+.win-project .proj-subbar {
+  display: flex;
+  align-items: center;
+  background: #f4f2e8;
+  border-bottom: 1px solid #aca899;
+  padding: 4px 8px;
+  gap: 6px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+.win-project .proj-subbar .xp-tbtn {
+  font-size: 11px;
+}
+.win-project .body {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  background: #fff;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.proj-tab-strip {
+  display: flex;
+  background: #ece9d8;
+  padding: 4px 6px 0;
+  border-bottom: 1px solid #7f9db9;
+  gap: 2px;
+  flex-shrink: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+.proj-tab-btn {
+  background: #e2ded0;
+  border: 1px solid #999;
+  border-bottom: none;
+  border-radius: 3px 3px 0 0;
+  padding: 5px 12px;
+  font-family: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  color: #333;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.proj-tab-btn.active {
+  background: #fff;
+  border: 1px solid #7f9db9;
+  border-top: 2px solid #0054e3;
+  border-bottom: 1px solid #fff;
+  font-weight: bold;
+  color: #0a246a;
+  margin-bottom: -1px;
+}
+.proj-tab-page {
+  display: none;
+  padding: 16px;
+  font-size: 12px;
+  flex: 1;
+  min-height: 0;
+  overflow: visible;
+  box-sizing: border-box;
+}
+.proj-tab-page.active {
+  display: block;
+}
+
+/* Simulador interactivo en pestaña */
+.proj-interactive-frame {
+  width: 100%;
+  height: 440px;
+  max-height: calc(100vh - 240px);
+  min-height: 280px;
+  border: 1px solid #7f9db9;
+  background: #000;
+  box-sizing: border-box;
+}
+.proj-sim-wrapper {
+  background: #f7f9fd;
+  border: 1px solid #bcd1eb;
+  padding: 12px;
+  border-radius: 4px;
+}
+.proj-sim-input {
+  width: 100%;
+  padding: 6px;
+  font-family: inherit;
+  font-size: 11px;
+  border: 1px solid #7f9db9;
+  border-radius: 2px;
+  margin: 6px 0;
+  box-sizing: border-box;
+}
+.proj-sim-btn {
+  background: linear-gradient(180deg, #f7fdf8 0%, #d4ecd6 45%, #b5e0b8 100%);
+  border: 1px solid #3c824c;
+  padding: 4px 12px;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 3px;
+}
+.proj-sim-result {
+  margin-top: 10px;
+  padding: 8px;
+  background: #fff;
+  border: 1px solid #ccc;
+  font-size: 11px;
+}
+
+/* ============ FICHA TÉCNICA DEL PROYECTO (WINDOWS XP AUTÉNTICO Y SOBRIO) ============ */
+.proj-hero {
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border: 1px solid #d5d2c5;
+  border-radius: 3px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  box-shadow: inset 1px 1px 0 #ffffff;
+  box-sizing: border-box;
+}
+
+.proj-hero-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.proj-hero-icon {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  border: 1px solid #7f9db9;
+  border-radius: 3px;
+  padding: 4px;
+  box-sizing: border-box;
+}
+
+.proj-hero-icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.proj-hero-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.proj-hero-badges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+
+.proj-badge-client {
+  display: inline-block;
+  font-family: Tahoma, 'Segoe UI', sans-serif;
+  font-size: 11px;
+  font-weight: bold;
+  color: #0a246a;
+  background: #f0efe7;
+  border: 1px solid #aca899;
+  border-radius: 2px;
+  padding: 1px 6px;
+}
+
+.proj-badge-status {
+  display: inline-block;
+  font-family: Tahoma, 'Segoe UI', sans-serif;
+  font-size: 11px;
+  font-weight: bold;
+  color: #1a5620;
+  background: #f2f7f2;
+  border: 1px solid #9dc7a1;
+  border-radius: 2px;
+  padding: 1px 6px;
+}
+
+.proj-hero .proj-title {
+  font-size: 18px;
+  font-weight: bold;
+  color: #0a246a;
+  font-family: Tahoma, 'Segoe UI', sans-serif;
+  letter-spacing: 0;
+  line-height: 1.2;
+}
+
+.proj-hero .proj-company {
+  font-size: 11px;
+  color: #555555;
+  font-family: Tahoma, 'Segoe UI', sans-serif;
+  margin-top: 2px;
+}
+
+.proj-hero .proj-desc {
+  font-size: 11.5px;
+  color: #222222;
+  font-family: Tahoma, 'Segoe UI', sans-serif;
+  margin-top: 6px;
+  line-height: 1.5;
+}
+
+/* ============ TAGS / ESPECIFICACIONES TÉCNICAS XP (SOBRIO Y PROFESIONAL) ============ */
+.proj-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid #e2ded5;
+}
+
+.proj-tag {
+  display: inline-block;
+  padding: 2px 7px;
+  font-family: Tahoma, 'Segoe UI', sans-serif;
+  font-size: 11px;
+  font-weight: normal;
+  background: #fdfdfd;
+  color: #0a246a;
+  border: 1px solid #7f9db9;
+  border-radius: 2px;
+  box-shadow: inset 1px 1px 0 #ffffff;
+  user-select: none;
+  white-space: nowrap;
+  transition: background 0.1s ease, border-color 0.1s ease, color 0.1s ease;
+  cursor: default;
+}
+
+.proj-tag:hover {
+  background: linear-gradient(180deg, #ffffff 0%, #fff7e6 100%);
+  border-color: #f2a93b;
+  color: #000000;
+}
+
+/* ============ SECCIONES Y CABECERAS XP ============ */
+.proj-section {
+  margin-bottom: 14px;
+}
+
+.proj-section h4 {
+  font-family: Tahoma, 'Segoe UI', sans-serif;
+  font-size: 11px;
+  font-weight: bold;
+  color: #003399;
+  border-bottom: 1px solid #aca899;
+  padding-bottom: 3px;
+  margin-bottom: 8px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.proj-section p {
+  font-family: Tahoma, 'Segoe UI', sans-serif;
+  font-size: 11px;
+  color: #222222;
+  line-height: 1.5;
+  margin-bottom: 6px;
+}
+
+/* ============ MÉTRICAS Y RENDIMIENTO (ESTILO MONITOR DE RENDIMIENTO XP) ============ */
+.proj-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.proj-metric {
+  background: #ffffff;
+  border: 1px solid #7f9db9;
+  border-radius: 2px;
+  padding: 8px 6px;
+  text-align: center;
+  box-sizing: border-box;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.proj-metric:hover {
+  border-color: #0054e3;
+  background: #fafcff;
+}
+
+.proj-metric .pm-val {
+  font-family: Tahoma, 'Segoe UI', sans-serif;
+  font-size: 18px;
+  font-weight: bold;
+  color: #003399;
+  line-height: 1.2;
+  margin-bottom: 2px;
+}
+
+.proj-metric .pm-lbl {
+  font-family: Tahoma, 'Segoe UI', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  color: #333333;
+  line-height: 1.3;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.proj-metric .pm-pill {
+  display: inline-block;
+  font-family: Tahoma, 'Segoe UI', sans-serif;
+  font-size: 10px;
+  color: #666666;
+  background: #f0efe7;
+  border: 1px solid #d0ccc0;
+  border-radius: 2px;
+  padding: 1px 5px;
+  margin-top: 4px;
+}
+
+/* ============ TARJETAS DE ARQUITECTURA / FASES XP ============ */
+.xp-pipeline-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.xp-pipeline-card {
+  background: #ffffff;
+  border: 1px solid #7f9db9;
+  border-radius: 2px;
+  padding: 8px 10px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.15s ease;
+}
+
+.xp-pipeline-card:hover {
+  border-color: #0054e3;
+}
+
+.xp-pipe-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.xp-pipe-num {
+  background: #ece9d8;
+  border: 1px solid #aca899;
+  color: #0a246a;
+  font-family: Tahoma, 'Segoe UI', sans-serif;
+  font-size: 10px;
+  font-weight: bold;
+  padding: 1px 5px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.xp-pipe-title {
+  font-family: Tahoma, 'Segoe UI', sans-serif;
+  font-size: 11px;
+  font-weight: bold;
+  color: #0a246a;
+  line-height: 1.3;
+}
+
+.xp-pipe-desc {
+  font-family: Tahoma, 'Segoe UI', sans-serif;
+  font-size: 11px;
+  color: #333333;
+  line-height: 1.45;
+}
+
+/* ============ BOTÓN DE ACCIÓN / ENLACE EXTERNO LUNA XP ============ */
+.proj-link {
+  display: inline-block;
+  padding: 4px 12px;
+  font-family: Tahoma, 'Segoe UI', sans-serif;
+  font-size: 11px;
+  font-weight: normal;
+  background: linear-gradient(180deg, #ffffff 0%, #ece9d8 50%, #d8d4c4 100%);
+  border: 1px solid #0054e3;
+  border-radius: 3px;
+  box-shadow: inset 1px 1px 0 #ffffff, inset -1px -1px 0 rgba(0,0,0,0.2), 0 1px 2px rgba(0,0,0,0.1);
+  color: #003399;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.proj-link:hover {
+  background: linear-gradient(180deg, #ffffff 0%, #fff6e5 50%, #ffe6ab 100%);
+  border-color: #f2a93b;
+  color: #000000;
+}
+
+.proj-link:active {
+  background: linear-gradient(180deg, #c0d8f2 0%, #d8e8f8 100%);
+  box-shadow: inset 1px 1px 2px rgba(0,0,0,0.3);
+}

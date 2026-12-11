@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RADIANT — Demo interactiva</title>
+<meta name="description" content="Demo con datos sintéticos del sistema de soporte a la decisión RADIANT. No es un producto clínico.">
+<meta name="theme-color" content="#F6F4EF">
+<script>document.documentElement.classList.add("js");</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%231E4B3F'/><text y='72' x='50' text-anchor='middle' font-family='Georgia,serif' font-size='62' fill='%23F6F4EF'>A</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<header class="masthead">
+  <div class="masthead__inner">
+    <span class="masthead__name">Ana Isabel Navarro Jiménez</span>
+    <nav class="masthead__nav" aria-label="Principal">
+      <a href="../index.html#proyectos">Proyectos</a>
+      <a href="../index.html#experimentos">Experimentos</a>
+      <a href="../index.html#sobre-mi">Sobre mí</a>
+      <a href="../index.html#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="demo">
+
+  <header class="demo__head">
+    <a class="case__back" href="radiant.html"><span aria-hidden="true">←</span> Caso de estudio</a>
+    <p class="eyebrow">RADIANT · Demo interactiva</p>
+    <h1 class="demo__title">Leer la historia clínica<br>en cinco segundos</h1>
+    <p class="demo__lede">
+      Selecciona un paciente sintético. El sistema busca evidencias de dermatitis atópica
+      moderada-severa en la nota, las resalta y propone una derivación. No diagnostica.
+    </p>
+    <p class="demo__warning">
+      <strong>Demo, no producto.</strong> Casos inventados. Motor de reglas simplificado para
+      mostrar el flujo. El sistema real usa el pipeline documentado en el caso de estudio.
+    </p>
+  </header>
+
+  <div class="demo__app">
+    <aside class="demo__list" aria-label="Pacientes sintéticos">
+      <h2 class="demo__list-title">Pacientes</h2>
+      <ul id="patient-list" role="list"></ul>
+      <p class="demo__list-note">5 casos · datos ficticios</p>
+    </aside>
+
+    <section class="demo__panel" aria-live="polite" aria-labelledby="patient-name">
+      <div class="demo__patient-head">
+        <div>
+          <p class="demo__meta" id="patient-meta">—</p>
+          <h2 class="demo__patient" id="patient-name">Selecciona un caso</h2>
+        </div>
+        <div class="demo__score" id="score-box" hidden>
+          <span class="demo__score-value" id="score-value">0</span>
+          <span class="demo__score-label" id="score-label">—</span>
+        </div>
+      </div>
+
+      <div class="demo__note" id="note-box">
+        <p class="demo__placeholder">Elige un paciente de la lista para ver su nota clínica.</p>
+      </div>
+
+      <div class="demo__evidence" id="evidence-box" hidden>
+        <h3 class="demo__subtitle">Evidencias detectadas</h3>
+        <ul class="chips" id="chips"></ul>
+
+        <h3 class="demo__subtitle">Borrador de derivación</h3>
+        <div class="demo__draft" id="draft"></div>
+
+        <p class="demo__caution">
+          Cada alerta es una sugerencia. La decisión y la derivación corresponden siempre
+          al pediatra o al dermatólogo.
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <section class="demo__how">
+    <h2 class="demo__subtitle">Cómo funciona esta demo</h2>
+    <p>
+      El motor real de RADIANT combina un clasificador sobre texto clínico con reglas
+      clínicas explícitas y una capa de explicabilidad. Esta página reproduce solo la
+      última parte: un léxico ponderado de evidencias (escalado de tratamiento, impacto en
+      el sueño, marcha atópica y refractariedad) para que el flujo sea comprobable sin
+      backend.
+    </p>
+    <p>
+      Por eso la puntuación de la demo no coincide con la del sistema: aquí sirve para
+      enseñar el razonamiento, no para medir rendimiento. Las métricas del proyecto están en
+      el <a href="radiant.html">caso de estudio</a>.
+    </p>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer__inner">
+    <p>© <span id="year">2026</span> Ana Isabel Navarro Jiménez</p>
+    <p>Demo con datos sintéticos</p>
+  </div>
+</footer>
+
+<script src="../assets/radiant-demo.js" defer></script>
+</body>
+</html>
